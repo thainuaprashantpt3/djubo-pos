@@ -1,0 +1,49 @@
+
+{
+    "orders": [
+        {
+            "id": "ORD-1025",
+            "customer": "Rahul Sharma",
+            "phone": "9876543210",
+            "type": "Dine In",
+            "table": "Table 04",
+            "items": 3,
+            "amount": 950,
+            "payment": "Paid",
+            "status": "Completed"
+        },
+        {
+            "id": "ORD-1024",
+            "customer": "Priya Verma",
+            "phone": "9876543211",
+            "type": "Takeaway",
+            "table": "-",
+            "items": 2,
+            "amount": 520,
+            "payment": "Unpaid",
+            "status": "Preparing"
+        },
+        {
+            "id": "ORD-1023",
+            "customer": "Amit Kumar",
+            "phone": "9876543212",
+            "type": "Delivery",
+            "table": "-",
+            "items": 4,
+            "amount": 1250,
+            "payment": "Paid",
+            "status": "Ready"
+        },
+        {
+            "id": "ORD-1022",
+            "customer": "Neha Singh",
+            "phone": "9876543213",
+            "type": "Dine In",
+            "table": "Table 08",
+            "items": 2,
+            "amount": 640,
+            "payment": "Unpaid",
+            "status": "Pending"
+        }
+    ]
+}

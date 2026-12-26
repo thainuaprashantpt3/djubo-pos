@@ -1,0 +1,43 @@
+
+{
+    "menuItems": [
+        ["Paneer Tikka", "Starters", 300, "Available"],
+        ["Paneer Butter Masala", "Main Course", 320, "Available"],
+        ["Butter Naan", "Breads", 60, "Available"],
+        ["Cold Coffee", "Beverages", 140, "Unavailable"],
+        ["Gulab Jamun", "Desserts", 100, "Available"],
+      ["Khoya mithai", "Desserts", 160, "Available"]
+    ],
+    "menuDetails": [
+        {
+            "type": "Veg",
+            "description": "Grilled cottage cheese",
+            "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=120&h=120&fit=crop"
+        },
+        {
+            "type": "Veg",
+            "description": "Paneer in creamy tomato gravy",
+            "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=120&h=120&fit=crop"
+        },
+        {
+            "type": "Veg",
+            "description": "Soft Indian bread with butter",
+            "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=120&h=120&fit=crop"
+        },
+        {
+            "type": "Veg",
+            "description": "Chilled coffee with milk",
+            "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=120&h=120&fit=crop"
+        },
+        {
+            "type": "Veg",
+            "description": "Traditional Indian sweet",
+            "image": "https://loremflickr.com/120/120/gulabjamun?lock=5"
+        },
+       {
+            "type": "Veg",
+            "description": "Traditional Indian sweet"
+
+        }
+    ]
+}

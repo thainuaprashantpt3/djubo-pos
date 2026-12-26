@@ -1,0 +1,105 @@
+
+<!-- Sidebar -->
+<aside class="sidebar" id="dashboardSidebar"
+       aria-label="Main navigation"  ng-class="{ 'sidebar-open': sidebarOpen }">
+
+    <!-- Sidebar Brand -->
+    <div class="sidebar-brand">
+        <div class="brand-icon">
+            <i class="bi bi-grid-1x2-fill"></i>
+        </div>
+        <span>DJUBO <small>POS</small></span>
+    </div>
+
+    <!-- Mobile Header -->
+    <div class="sidebar-mobile-header">
+        <span>Navigation</span>
+
+        <button type="button"
+                class="sidebar-close"
+                id="sidebarClose"
+                aria-label="Close navigation"
+        ng-click="closeSidebar()">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="sidebar-menu">
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <a ng-repeat="item in mainMenu"
+           ng-href="{{ item.url || '#' }}"
+           class="menu-link"
+           ng-class="{ 'active': pageName === item.page }"
+           ng-attr-data-page="{{ item.page }}">
+
+            <i class="bi" ng-class="item.icon"></i>
+            <span>{{ item.name }}</span>
+        </a>
+
+       <p class="menu-heading management-heading"
+   ng-if="managementMenu.length > 0">
+    MANAGEMENT
+</p>
+
+       <a ng-repeat="item in managementMenu"
+   ng-if="managementMenu.length > 0"
+   ng-href="{{ item.url || '#' }}"
+   class="menu-link"
+   ng-class="{ 'active': pageName === item.page }"
+   ng-attr-data-page="{{ item.page }}">
+
+    <i class="bi" ng-class="item.icon"></i>
+    <span>{{ item.name }}</span>
+</a>
+
+    </nav>
+
+    <!-- Sidebar Bottom -->
+    <div class="sidebar-bottom">
+
+      <a href="#"
+   class="menu-link"
+   ng-if="currentRole === 'admin'"
+   ng-class="{ 'active': pageName === 'settings' }"
+   data-page="settings">
+
+    <i class="bi bi-gear"></i>
+    <span>Settings</span>
+</a>
+
+        <a href="#"
+           class="menu-link"
+           id="logoutLink"
+           ng-click="logout()">
+
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+    <!-- Support Section -->
+    <div class="sidebar-footer">
+
+        <div class="sidebar-footer-icon">
+            <i class="bi bi-headset"></i>
+        </div>
+
+        <div>
+            <strong>Need help?</strong>
+            <small>Contact support</small>
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     ng-class="{ 'overlay-visible': sidebarOpen }"
+     ng-click="closeSidebar()">
+</div>

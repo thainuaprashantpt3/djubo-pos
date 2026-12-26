@@ -1,0 +1,91 @@
+
+{
+    "overview": {
+        "totalRevenue": 24500,
+        "completedOrders": 98,
+        "averageOrderValue": 250
+    },
+
+    "assignedOrders": [
+        {
+            "id": "ORD-1048",
+            "type": "Dine In",
+            "table": "Table 04",
+            "time": "06:15 PM",
+            "status": "Preparing"
+        },
+        {
+            "id": "ORD-1047",
+            "type": "Room Service",
+            "table": "Room 305",
+            "time": "06:05 PM",
+            "status": "Pending"
+        },
+        {
+            "id": "ORD-1046",
+            "type": "Takeaway",
+            "table": "Pickup",
+            "time": "05:50 PM",
+            "status": "Ready"
+        },
+        {
+            "id": "ORD-1045",
+            "type": "Dine In",
+            "table": "Table 08",
+            "time": "05:35 PM",
+            "status": "Completed"
+        },
+        {
+            "id": "ORD-1044",
+            "type": "Room Service",
+            "table": "Room 212",
+            "time": "05:20 PM",
+            "status": "Completed"
+        }
+    ],
+
+    "quickActions": [
+        {
+            "title": "My Orders",
+            "description": "Check assigned orders",
+            "icon": "bi-receipt",
+            "color": "blue",
+            "link": "#!/orders"
+        },
+        {
+            "title": "Kitchen Status",
+            "description": "Check food preparation",
+            "icon": "bi-fire",
+            "color": "orange",
+            "link": "#!/orders"
+        },
+        {
+            "title": "Table Status",
+            "description": "View table availability",
+            "icon": "bi-grid",
+            "color": "green",
+            "link": ""
+        },
+        {
+            "title": "View Menu",
+            "description": "Check available food items",
+            "icon": "bi-journal-text",
+            "color": "purple",
+            "link": "#!/menu"
+        }
+    ],
+
+    "shiftDetails": {
+        "shift": "Evening",
+        "startTime": "02:00 PM",
+        "endTime": "10:00 PM",
+        "department": "Food & Beverage"
+    },
+
+    "announcement": {
+        "category": "Important Update",
+        "title": "Guest Service Guidelines",
+        "date": "09 November 2026",
+        "message": "Always verify the table number or room number before delivering an order. Check the order details carefully and ensure that the guest receives the correct items."
+    }
+}

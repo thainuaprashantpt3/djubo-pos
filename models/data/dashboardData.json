@@ -1,0 +1,54 @@
+
+{
+    "salesData": {
+        "7days": {
+            "description": "Sales performance over the last 7 days",
+            "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            "values": [4500, 6500, 5500, 8000, 6000, 9500, 7000]
+        },
+        "30days": {
+            "description": "Sales performance over the last 30 days",
+            "labels": ["1-4", "5-8", "9-12", "13-16", "17-20", "21-25", "26-30"],
+            "values": [5000, 7000, 6000, 8500, 7500, 9500, 8000]
+        },
+        "month": {
+            "description": "Weekly sales performance for this month",
+            "labels": ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5"],
+            "values": [6000, 8000, 7500, 9500, 7000]
+        }
+    },
+    "recentOrders": [
+        {
+            "id": "#ORD-101",
+            "customer": "Rahul Sharma",
+            "type": "Dine In",
+            "amount": "₹850",
+            "status": "Completed",
+            "statusClass": "completed"
+        },
+        {
+            "id": "#ORD-102",
+            "customer": "Priya Singh",
+            "type": "Takeaway",
+            "amount": "₹450",
+            "status": "Preparing",
+            "statusClass": "preparing"
+        },
+        {
+            "id": "#ORD-103",
+            "customer": "Amit Verma",
+            "type": "Dine In",
+            "amount": "₹1,200",
+            "status": "Pending",
+            "statusClass": "pending"
+        },
+        {
+            "id": "#ORD-104",
+            "customer": "Neha Gupta",
+            "type": "Delivery",
+            "amount": "₹650",
+            "status": "Completed",
+            "statusClass": "completed"
+        }
+    ]
+}

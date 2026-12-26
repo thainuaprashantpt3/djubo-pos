@@ -1,0 +1,294 @@
+
+<div class="dashboard-layout kitchen-page">
+
+    <!-- Admin Sidebar -->
+    <div ng-controller="SidebarController"
+         ng-include="sidebarTemplate">
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Admin Navbar -->
+        <div ng-controller="NavbarController"
+             ng-include="navbarTemplate">
+        </div>
+
+        <!-- Page Heading -->
+        <div class="page-heading kitchen-page-heading">
+            <div>
+                <h1>Kitchen Dashboard</h1>
+                <p>Manage kitchen orders and preparation status.</p>
+            </div>
+
+            <div class="kitchen-header-date">
+                <i class="bi bi-calendar3"></i>
+                {{ currentDate | date:'dd MMM yyyy' }}
+            </div>
+        </div>
+
+        <!-- Kitchen Overview -->
+        <section class="kitchen-overview">
+
+            <div class="kitchen-stat-card">
+                <div class="kitchen-stat-icon new-icon">
+                    <i class="bi bi-bell"></i>
+                </div>
+                <div>
+                    <p>New Orders</p>
+                    <h3>{{ kitchenStats.newOrders || 0 }}</h3>
+                </div>
+            </div>
+
+            <div class="kitchen-stat-card">
+                <div class="kitchen-stat-icon preparing-icon">
+                    <i class="bi bi-fire"></i>
+                </div>
+                <div>
+                    <p>Preparing</p>
+                    <h3>{{ kitchenStats.preparing || 0 }}</h3>
+                </div>
+            </div>
+
+            <div class="kitchen-stat-card">
+                <div class="kitchen-stat-icon ready-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div>
+                    <p>Ready</p>
+                    <h3>{{ kitchenStats.ready || 0 }}</h3>
+                </div>
+            </div>
+
+            <div class="kitchen-stat-card">
+                <div class="kitchen-stat-icon completed-icon">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+                <div>
+                    <p>Completed</p>
+                    <h3>{{ kitchenStats.completed || 0 }}</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Kitchen Orders Section -->
+        <section class="kitchen-orders-section">
+
+            <div class="kitchen-section-heading">
+                <div>
+                    <h5>Kitchen Orders</h5>
+                    <p>Track and update order preparation.</p>
+                </div>
+
+                <button class="kitchen-refresh-btn"
+                        type="button"
+                        ng-click="loadKitchenOrders()">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Order Filters -->
+            <div class="kitchen-filter-bar">
+
+                <div class="kitchen-status-filters">
+
+                    <button type="button"
+                            ng-click="setKitchenFilter('all')"
+                            ng-class="{ 'active': activeKitchenFilter === 'all' }">
+                        All Orders
+                    </button>
+
+                    <button type="button"
+                            ng-click="setKitchenFilter('new')"
+                            ng-class="{ 'active': activeKitchenFilter === 'new' }">
+                        New
+                    </button>
+
+                    <button type="button"
+                            ng-click="setKitchenFilter('preparing')"
+                            ng-class="{ 'active': activeKitchenFilter === 'preparing' }">
+                        Preparing
+                    </button>
+
+                    <button type="button"
+                            ng-click="setKitchenFilter('ready')"
+                            ng-class="{ 'active': activeKitchenFilter === 'ready' }">
+                        Ready
+                    </button>
+
+                    <button type="button"
+                            ng-click="setKitchenFilter('completed')"
+                            ng-class="{ 'active': activeKitchenFilter === 'completed' }">
+                        Completed
+                    </button>
+
+                </div>
+
+                <div class="kitchen-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           ng-model="kitchenSearch"
+                           placeholder="Search order, table or room...">
+                </div>
+
+            </div>
+
+            <!-- Orders List -->
+            <div class="kitchen-orders-grid">
+
+                <div class="kitchen-order-card"
+                     ng-repeat="order in kitchenOrders | filter:kitchenSearch"
+                     ng-if="activeKitchenFilter === 'all' || order.status === activeKitchenFilter">
+
+                    <!-- Order Header -->
+                    <div class="kitchen-order-header">
+
+                        <div>
+                            <span class="kitchen-order-label">ORDER</span>
+                            <h6>{{ order.id }}</h6>
+                        </div>
+
+                        <span class="kitchen-order-status"
+                              ng-class="'status-' + order.status">
+                            {{ order.status | uppercase }}
+                        </span>
+
+                    </div>
+
+                    <!-- Order Information -->
+                    <div class="kitchen-order-info">
+
+                        <span>
+                            <i class="bi bi-grid"></i>
+                            {{ order.orderType }}
+                        </span>
+
+                        <span ng-if="order.tableNumber">
+                            <i class="bi bi-geo-alt"></i>
+                            Table {{ order.tableNumber }}
+                        </span>
+
+                        <span ng-if="order.roomNumber">
+                            <i class="bi bi-door-closed"></i>
+                            Room {{ order.roomNumber }}
+                        </span>
+
+                        <span>
+                            <i class="bi bi-clock"></i>
+                            {{ order.createdAt | date:'shortTime' }}
+                        </span>
+
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="kitchen-order-items">
+
+                        <h6>Order Items</h6>
+
+                        <div class="kitchen-item-row"
+                             ng-repeat="item in order.items">
+
+                            <div>
+                                <span>{{ item.name }}</span>
+                                <small ng-if="item.specialInstructions">
+                                    {{ item.specialInstructions }}
+                                </small>
+                            </div>
+
+                            <strong>× {{ item.quantity }}</strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Special Instructions -->
+                    <div class="kitchen-instructions"
+                         ng-if="order.notes">
+
+                        <i class="bi bi-info-circle"></i>
+                        <span>{{ order.notes }}</span>
+
+                    </div>
+
+<!-- Order Actions -->
+<div class="kitchen-order-actions">
+
+    <!-- Start Preparing Button -->
+    <button type="button"
+            class="kitchen-action-btn preparing-btn"
+            ng-if="order.status === 'new'"
+            ng-disabled="order.isUpdating"
+            ng-click="updateKitchenOrderStatus(order, 'preparing')">
+
+        <i class="bi bi-fire"></i>
+
+        {{ order.isUpdating ? 'Updating...' : 'Start Preparing' }}
+
+    </button>
+
+
+    <!-- Mark Ready Button -->
+    <button type="button"
+            class="kitchen-action-btn ready-btn"
+            ng-if="order.status === 'preparing'"
+            ng-disabled="order.isUpdating"
+            ng-click="updateKitchenOrderStatus(order, 'ready')">
+
+        <i class="bi bi-check2-circle"></i>
+
+        {{ order.isUpdating ? 'Updating...' : 'Mark Ready' }}
+
+    </button>
+
+
+    <!-- Complete Order Button -->
+    <button type="button"
+            class="kitchen-action-btn completed-btn"
+            ng-if="order.status === 'ready'"
+            ng-disabled="order.isUpdating"
+            ng-click="updateKitchenOrderStatus(order, 'completed')">
+
+        <i class="bi bi-check-circle"></i>
+
+        {{ order.isUpdating ? 'Updating...' : 'Complete Order' }}
+
+    </button>
+
+
+    <!-- Completed Label -->
+    <span class="kitchen-completed-label"
+          ng-if="order.status === 'completed'">
+
+        <i class="bi bi-check-circle-fill"></i>
+        Order Completed
+
+    </span>
+
+</div>
+
+
+            </div>
+
+            <!-- Empty State -->
+            <div class="kitchen-empty-state"
+                 ng-if="!kitchenOrders.length">
+
+                <i class="bi bi-clipboard-x"></i>
+                <h5>No Kitchen Orders</h5>
+                <p>New orders will appear here when received.</p>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="kitchen-footer">
+            <p>© 2026 DJUBO POS. All rights reserved.</p>
+            <span>Kitchen Management System</span>
+        </footer>
+
+    </main>
+
+</div>

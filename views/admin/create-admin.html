@@ -1,0 +1,96 @@
+
+<div class="admin-create-page">
+
+    <div class="admin-create-card">
+
+        <div class="admin-create-header">
+            <div class="admin-create-logo">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+
+            <span class="admin-create-tag">DJUBO POS MANAGEMENT</span>
+
+            <h2>Create Administrator</h2>
+
+            <p>
+                Add a new administrator to manage your POS operations.
+            </p>
+        </div>
+
+        <form name="adminForm"
+              ng-submit="createAdmin()"
+              novalidate>
+
+            <div class="mb-3">
+                <label>Full Name</label>
+
+                <input type="text"
+                       class="form-control"
+                       ng-model="admin.name"
+                       placeholder="Enter full name"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label>Email Address</label>
+
+                <input type="email"
+                       class="form-control"
+                       ng-model="admin.email"
+                       placeholder="admin@example.com"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label>Password</label>
+
+                <div class="password-field">
+                    <input ng-attr-type="{{showPassword ? 'text' : 'password'}}"
+                           class="form-control"
+                           ng-model="admin.password"
+                           placeholder="Create a strong password"
+                           required
+                           minlength="6">
+
+                    <button type="button"
+                            class="password-toggle"
+                            ng-click="showPassword = !showPassword">
+                        <i ng-class="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="alert alert-danger"
+                 ng-if="errorMessage">
+                {{errorMessage}}
+            </div>
+
+            <div class="alert alert-success"
+                 ng-if="successMessage">
+                {{successMessage}}
+            </div>
+
+            <button type="submit"
+                    class="btn-create-admin"
+                    ng-disabled="isLoading">
+
+                <span ng-if="!isLoading">
+                    <i class="bi bi-person-plus-fill me-2"></i>
+                    Create Administrator
+                </span>
+
+                <span ng-if="isLoading">
+                    Creating...
+                </span>
+            </button>
+
+        </form>
+
+        <div class="admin-create-footer">
+            <i class="bi bi-shield-check"></i>
+            Authorized administrator access only
+        </div>
+
+    </div>
+
+</div>

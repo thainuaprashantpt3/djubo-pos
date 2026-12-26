@@ -1,0 +1,886 @@
+
+<div class="dashboard-layout orders-page">
+
+    <!-- Sidebar -->
+    <div ng-controller="SidebarController"
+         ng-include="sidebarTemplate">
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Navbar -->
+        <div ng-controller="NavbarController"
+             ng-include="navbarTemplate">
+        </div>
+
+        <!-- PAGE HEADER -->
+        <header class="page-header orders-page-header">
+            <div>
+                <span class="orders-eyebrow">ORDER MANAGEMENT</span>
+                <h1>Orders</h1>
+
+                <p ng-if="isAdmin">
+                    Manage restaurant orders, payments and order status.
+                </p>
+
+                <p ng-if="isStaff">
+                    Keep track of your orders and follow their progress.
+                </p>
+            </div>
+
+            <a href="#!/menu" class="primary-btn">
+
+
+            </a>
+        </header>
+
+
+        <!-- USER FOOD BANNER -->
+        <section class="user-orders-banner" ng-if="!isAdmin">
+
+            <div class="user-orders-banner-content">
+                <span class="banner-tag">
+                    <i class="bi bi-stars"></i>
+                    YOUR DINING EXPERIENCE
+                </span>
+
+                <h2>Good food. Great moments.</h2>
+
+                <p>
+                    Your orders, their progress and all your favourites
+                    in one place.
+                </p>
+
+                <a href="#!/menu" class="banner-order-btn">
+                    Explore Menu
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="user-orders-banner-image">
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85"
+                    alt="Freshly prepared restaurant food">
+            </div>
+
+        </section>
+
+
+        <!-- ORDERS OVERVIEW -->
+        <section class="module-section orders-overview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Orders Overview</h2>
+
+                    <p ng-if="isAdmin">
+                        Restaurant order performance at a glance.
+                    </p>
+
+                    <p ng-if="isStaff">
+                        A quick summary of your orders.
+                    </p>
+                </div>
+
+                <span class="date-label">
+                    <i class="bi bi-calendar3"></i>
+                    Today
+                </span>
+            </div>
+
+
+            <div class="row g-3 orders-overview-grid">
+
+                <!-- ADMIN: TOTAL ORDERS -->
+                <div class="col-12 col-sm-6 col-xl-3"
+                     ng-if="isAdmin">
+
+                    <div class="order-stat-card stat-blue">
+                        <div class="stat-top">
+                            <span>Total Orders</span>
+                            <div class="stat-icon">
+                                <i class="bi bi-receipt"></i>
+                            </div>
+                        </div>
+
+                        <h3>{{ orderStats.total }}</h3>
+                        <small>All restaurant orders</small>
+                    </div>
+
+                </div>
+
+
+                <!-- ADMIN: PENDING -->
+                <div class="col-12 col-sm-6 col-xl-3"
+                     ng-if="isAdmin">
+
+                    <div class="order-stat-card stat-orange">
+                        <div class="stat-top">
+                            <span>Pending</span>
+                            <div class="stat-icon">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+                        </div>
+
+                        <h3>{{ orderStats.pending }}</h3>
+                        <small>Waiting for confirmation</small>
+                    </div>
+
+                </div>
+
+
+                <!-- ADMIN: PREPARING -->
+                <div class="col-12 col-sm-6 col-xl-3"
+                     ng-if="isAdmin">
+
+                    <div class="order-stat-card stat-purple">
+                        <div class="stat-top">
+                            <span>Preparing</span>
+                            <div class="stat-icon">
+                                <i class="bi bi-fire"></i>
+                            </div>
+                        </div>
+
+                        <h3>{{ orderStats.preparing }}</h3>
+                        <small>Currently in kitchen</small>
+                    </div>
+
+                </div>
+
+
+                <!-- ADMIN: COMPLETED -->
+                <div class="col-12 col-sm-6 col-xl-3"
+                     ng-if="isAdmin">
+
+                    <div class="order-stat-card stat-green">
+                        <div class="stat-top">
+                            <span>Completed</span>
+                            <div class="stat-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                        </div>
+
+                        <h3>{{ orderStats.completed }}</h3>
+                        <small>Successfully completed</small>
+                    </div>
+
+                </div>
+
+
+                <!-- USER / STAFF: ONLY TOTAL ORDERS -->
+                <div class="col-12 col-md-6 col-xl-4"
+                     ng-if="!isAdmin">
+
+                    <div class="order-stat-card user-total-stat">
+                        <div class="user-total-stat-content">
+                            <div>
+                                <span class="user-stat-label">
+                                    Total Orders
+                                </span>
+
+                                <h3>{{ orderStats.total }}</h3>
+
+                                <small>
+                                    Your order history
+                                </small>
+                            </div>
+
+                            <div class="user-total-stat-icon">
+                                <i class="bi bi-bag-check"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALL ORDERS / MY ORDERS -->
+        <section class="module-section content-card orders-list-card">
+
+            <!-- SECTION HEADING -->
+            <div class="section-heading orders-list-heading">
+
+                <div>
+                    <span class="orders-section-eyebrow">
+                        ORDER HISTORY
+                    </span>
+
+                    <h2 ng-if="isAdmin">All Orders</h2>
+                    <h2 ng-if="isStaff">My Orders</h2>
+
+                    <p ng-if="isAdmin">
+                        Review orders and manage their current status.
+                    </p>
+
+                    <p ng-if="isStaff">
+                        View your orders and track their progress.
+                    </p>
+                </div>
+
+                <a href="#!/menu"
+                   class="primary-btn orders-create-btn">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Create New Order
+
+                </a>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="order-filters">
+
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+
+                    <input type="text"
+                           id="orderSearch"
+                           ng-model="searchText"
+                           ng-change="currentPage = 1"
+                           placeholder="Search order or customer">
+                </div>
+
+
+                <select class="form-select"
+                        id="statusFilter"
+                        ng-model="statusFilter"
+                        ng-change="currentPage = 1">
+
+                    <option value="all">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Preparing">Preparing</option>
+                    <option value="Ready">Ready</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+
+                <select class="form-select"
+                        id="typeFilter"
+                        ng-model="typeFilter"
+                        ng-change="currentPage = 1">
+
+                    <option value="all">All Order Types</option>
+                    <option value="Dine In">Dine In</option>
+                    <option value="Takeaway">Takeaway</option>
+                    <option value="Delivery">Delivery</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ORDERS TABLE -->
+            <div class="table-responsive orders-table-wrapper">
+
+                <table class="table orders-table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th ng-if="isAdmin">Customer</th>
+                            <th>Order Type</th>
+                            <th>Table</th>
+                            <th>Items</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Payment Status</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr ng-repeat="order in getFilteredOrders() | limitTo:pageSize:(currentPage - 1) * pageSize track by order.id">
+
+                            <td class="order-id">
+                                <span>#{{ order.id }}</span>
+                            </td>
+
+
+                            <td ng-if="isAdmin">
+                                <div class="customer-cell">
+                                    <strong>{{ order.customer }}</strong>
+                                    <small>{{ order.phone }}</small>
+                                </div>
+                            </td>
+
+
+                            <td>
+                                <span class="order-type-label">
+                                    {{ order.type }}
+                                </span>
+                            </td>
+
+
+                            <td>
+                                {{ order.table || '—' }}
+                            </td>
+
+
+                            <td>
+                                {{ order.items }} Items
+                            </td>
+
+
+                            <td class="amount">
+                                ₹{{ order.amount | number:2 }}
+                            </td>
+
+
+                            <td>
+                                {{ order.paymentMethod || '—' }}
+                            </td>
+
+
+                            <td>
+                                <span ng-class="order.payment === 'Paid'
+                                    ? 'payment-paid'
+                                    : 'payment-unpaid'">
+
+                                    {{ order.payment || 'Unpaid' }}
+
+                                </span>
+                            </td>
+
+
+                            <td>
+                                <span class="status-badge"
+                                      ng-class="{
+                                        'status-completed': order.status === 'Completed',
+                                        'status-pending': order.status === 'Pending',
+                                        'status-preparing': order.status === 'Preparing',
+                                        'status-ready': order.status === 'Ready',
+                                        'status-cancelled': order.status === 'Cancelled'
+                                      }">
+
+                                    {{ order.status }}
+
+                                </span>
+                            </td>
+
+
+                            <td class="order-action-cell">
+                                <div class="order-action-buttons">
+
+                                    <button class="btn btn-sm btn-outline-primary"
+                                            ng-click="viewOrder(order)"
+                                            title="View Details"
+                                            aria-label="View order details">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+
+                                    <button ng-if="canCancelOrder(order)"
+                                            class="btn btn-sm btn-outline-danger"
+                                            ng-click="cancelOrder(order)"
+                                            title="Cancel Pending Order"
+                                            aria-label="Cancel order">
+
+                                        <i class="bi bi-x-circle"></i>
+
+                                    </button>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+
+                        <!-- EMPTY STATE -->
+                        <tr ng-if="getFilteredOrders().length === 0">
+
+                            <td colspan="{{ isAdmin ? 10 : 9 }}"
+                                class="text-center">
+
+                                <div class="orders-empty-state">
+
+                                    <div class="orders-empty-icon">
+                                        <i class="bi bi-receipt"></i>
+                                    </div>
+
+                                    <h5>No orders found</h5>
+
+                                    <p>
+                                        Try changing your search or filter.
+                                    </p>
+
+                                    <a href="#!/menu"
+                                       class="primary-btn"
+                                       ng-if="!isAdmin">
+
+                                        <i class="bi bi-plus-lg"></i>
+                                        Place an Order
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- ORDER DETAILS MODAL -->
+            <div class="modal fade show"
+                 ng-if="selectedOrder"
+                 style="display: block; background: rgba(15, 25, 43, 0.58);"
+                 ng-click="closeOrderDetails()">
+
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"
+                     ng-click="$event.stopPropagation()">
+
+                    <div class="modal-content orders-detail-modal">
+
+                        <div class="modal-header">
+
+                            <div>
+                                <span class="orders-section-eyebrow">
+                                    ORDER INFORMATION
+                                </span>
+
+                                <h5 class="modal-title">
+                                    Order Details
+                                </h5>
+                            </div>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    ng-click="closeOrderDetails()">
+                            </button>
+
+                        </div>
+
+
+                        <div class="modal-body">
+
+                            <div class="order-detail-highlight">
+
+                                <div>
+                                    <small>Order ID</small>
+                                    <strong>#{{ selectedOrder.id }}</strong>
+                                </div>
+
+                                <span class="status-badge"
+                                      ng-class="{
+                                        'status-completed': selectedOrder.status === 'Completed',
+                                        'status-pending': selectedOrder.status === 'Pending',
+                                        'status-preparing': selectedOrder.status === 'Preparing',
+                                        'status-ready': selectedOrder.status === 'Ready',
+                                        'status-cancelled': selectedOrder.status === 'Cancelled'
+                                      }">
+
+                                    {{ selectedOrder.status }}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="order-detail-grid">
+
+                                <div>
+                                    <small>Customer</small>
+                                    <strong>{{ selectedOrder.customer || '—' }}</strong>
+                                </div>
+
+                                <div>
+                                    <small>Phone</small>
+                                    <strong>{{ selectedOrder.phone || '—' }}</strong>
+                                </div>
+
+                                <div>
+                                    <small>Order Type</small>
+                                    <strong>{{ selectedOrder.type }}</strong>
+                                </div>
+
+                                <div>
+                                    <small>Table</small>
+                                    <strong>{{ selectedOrder.table || '—' }}</strong>
+                                </div>
+
+                                <div>
+                                    <small>Order Date</small>
+                                    <strong>
+                                        {{ selectedOrder.createdAt | date:'dd-MM-yyyy' }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <small>Order Time</small>
+                                    <strong>
+                                        {{ selectedOrder.createdAt | date:'hh:mm a' }}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+
+<!-- DELIVERY ADDRESS -->
+<div class="delivery-address-section"
+     ng-if="selectedOrder.type === 'Delivery'">
+
+    <div class="delivery-address-heading">
+        <i class="bi bi-geo-alt"></i>
+        <strong>Delivery Address</strong>
+    </div>
+
+    <p ng-if="selectedOrder.deliveryAddress">
+        {{ selectedOrder.deliveryAddress }}
+    </p>
+
+    <p ng-if="!selectedOrder.deliveryAddress">
+        Delivery address not available.
+    </p>
+
+</div>
+
+
+
+                            <div class="order-detail-divider"></div>
+
+
+                            <h6 class="order-detail-heading">
+                                <i class="bi bi-bag"></i>
+                                Ordered Items
+                            </h6>
+
+
+                            <div ng-if="selectedOrder.orderItems && selectedOrder.orderItems.length > 0">
+
+                                <div class="order-detail-item"
+                                     ng-repeat="item in selectedOrder.orderItems track by $index">
+
+                                    <div>
+                                        <strong>{{ item.name }}</strong>
+
+                                        <small>
+                                            ₹{{ item.price | number:2 }}
+                                            × {{ item.quantity }}
+                                        </small>
+                                    </div>
+
+                                    <strong>
+                                        ₹{{ (item.price * item.quantity) | number:2 }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <p ng-if="!selectedOrder.orderItems || selectedOrder.orderItems.length === 0"
+                               class="text-muted small">
+
+                                No item details available.
+
+                            </p>
+
+
+                            <div class="order-detail-divider"></div>
+
+
+                            <div class="order-payment-summary">
+
+                                <div>
+                                    <span>Total Items</span>
+                                    <strong>{{ selectedOrder.items }}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Payment Method</span>
+                                    <strong>
+                                        {{ selectedOrder.paymentMethod || '—' }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Payment Status</span>
+
+                                    <strong ng-class="selectedOrder.payment === 'Paid'
+                                        ? 'payment-paid'
+                                        : 'payment-unpaid'">
+
+                                        {{ selectedOrder.payment || 'Unpaid' }}
+
+                                    </strong>
+                                </div>
+
+                                <div class="order-detail-total">
+                                    <span>Total Amount</span>
+
+                                    <strong>
+                                        ₹{{ selectedOrder.amount | number:2 }}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+                            <!-- ORDER TRACKING -->
+                            <div class="order-tracking-section">
+
+                                <div class="order-detail-divider"></div>
+
+                                <h6 class="order-detail-heading">
+                                    <i class="bi bi-clock-history"></i>
+                                    Order Tracking
+                                </h6>
+
+
+                                <div ng-if="selectedOrder.statusHistory && selectedOrder.statusHistory.length">
+
+                                    <div class="order-tracking-item"
+                                         ng-repeat="history in selectedOrder.statusHistory track by $index">
+
+                                        <span class="tracking-dot"></span>
+
+                                        <div>
+                                            <strong>{{ history.status }}</strong>
+
+                                            <small>
+                                                {{ history.updatedAt | date:'dd-MM-yyyy, hh:mm a' }}
+                                            </small>
+
+                                            <small ng-if="history.note">
+                                                {{ history.note }}
+                                            </small>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <p ng-if="!selectedOrder.statusHistory || selectedOrder.statusHistory.length === 0"
+                                   class="text-muted small">
+
+                                    Tracking history is not available for this order.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- USER CANCELLATION -->
+                            <div ng-if="canCancelOrder(selectedOrder)"
+                                 class="alert alert-warning mt-3">
+
+                                <p class="mb-2">
+                                    You can cancel this order while it is Pending.
+                                </p>
+
+                                <button class="btn btn-danger btn-sm"
+                                        ng-click="cancelOrder(selectedOrder)">
+
+                                    <i class="bi bi-x-circle"></i>
+                                    Cancel Order
+
+                                </button>
+
+                            </div>
+
+
+                            <div ng-if="selectedOrder.status === 'Cancelled'"
+                                 class="alert alert-danger mt-3">
+
+                                <i class="bi bi-info-circle"></i>
+                                This order has been cancelled.
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="modal-footer">
+
+                            <button class="btn btn-secondary"
+                                    ng-click="closeOrderDetails()">
+
+                                Close
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+<!-- ==========================================
+     CANCEL ORDER CONFIRMATION MODAL
+========================================== -->
+
+<div class="orders-custom-modal"
+     ng-if="showCancelConfirmation"
+     ng-click="closeCancelConfirmation()">
+
+    <div class="orders-modal-box"
+         ng-click="$event.stopPropagation()">
+
+        <div class="orders-modal-icon warning-icon">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+
+        <h5>Cancel Order?</h5>
+
+        <p>
+            Are you sure you want to cancel
+            order
+            <strong>{{ cancelConfirmationOrder.id }}</strong>?
+        </p>
+
+        <div class="orders-modal-actions">
+
+            <button type="button"
+                    class="orders-modal-btn secondary-btn"
+                    ng-click="closeCancelConfirmation()">
+                Keep Order
+            </button>
+
+            <button type="button"
+                    class="orders-modal-btn danger-btn"
+                    ng-click="confirmCancelOrder()">
+                Yes, Cancel Order
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ==========================================
+     SUCCESS / ERROR ALERT MODAL
+========================================== -->
+
+<div class="orders-custom-modal"
+     ng-if="showOrderAlert"
+     ng-click="closeOrderAlert()">
+
+    <div class="orders-modal-box"
+         ng-click="$event.stopPropagation()">
+
+        <div class="orders-modal-icon"
+             ng-class="{
+                'success-icon': orderAlertType === 'success',
+                'error-icon': orderAlertType === 'error'
+             }">
+
+            <i class="bi"
+               ng-class="{
+                  'bi-check-circle': orderAlertType === 'success',
+                  'bi-x-circle': orderAlertType === 'error'
+               }">
+            </i>
+
+        </div>
+
+        <h5>
+            {{ orderAlertType === 'success' ? 'Success' : 'Something Went Wrong' }}
+        </h5>
+
+        <p class="orders-alert-message">
+            {{ orderAlertMessage }}
+        </p>
+
+        <div class="orders-modal-actions">
+
+            <button type="button"
+                    class="orders-modal-btn primary-modal-btn"
+                    ng-click="closeOrderAlert()">
+                OK
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+            <!-- TABLE FOOTER / PAGINATION -->
+            <div class="table-footer">
+
+                <div class="table-info">
+
+                    Showing {{ getStartRecord() }}–{{ getEndRecord() }}
+                    of {{ getFilteredOrders().length }} orders
+
+                </div>
+
+
+                <div class="pagination-controls">
+
+                    <button class="btn btn-sm btn-outline-primary"
+                            ng-click="previousPage()"
+                            ng-disabled="currentPage === 1">
+
+                        <i class="bi bi-chevron-left"></i>
+                        Previous
+
+                    </button>
+
+
+                    <button class="btn btn-sm"
+                            ng-repeat="page in getPageNumbers()"
+                            ng-click="setPage(page)"
+                            ng-class="currentPage === page
+                                ? 'btn-primary'
+                                : 'btn-outline-primary'">
+
+                        {{ page }}
+
+                    </button>
+
+
+                    <button class="btn btn-sm btn-outline-primary"
+                            ng-click="nextPage()"
+                            ng-disabled="currentPage >= getTotalPages()">
+
+                        Next
+                        <i class="bi bi-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- FOOTER -->
+        <footer class="module-footer">
+            <p>© 2026 DJUBO. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>

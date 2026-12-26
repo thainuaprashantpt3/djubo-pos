@@ -1,0 +1,218 @@
+
+<div class="dashboard-layout customer-dashboard-page">
+
+    <!-- Shared Sidebar -->
+    <div ng-controller="SidebarController"
+         ng-include="sidebarTemplate">
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Shared Navbar -->
+        <div ng-controller="NavbarController"
+             ng-include="navbarTemplate">
+        </div>
+
+        <!-- Page Heading -->
+        <div class="page-heading customer-page-heading">
+            <div>
+                <h1>My Dashboard</h1>
+                <p>Your dining experience, all in one place.</p>
+            </div>
+        </div>
+
+        <!-- Customer Welcome Banner -->
+        <section class="customer-welcome-banner">
+
+            <div class="customer-welcome-content">
+
+                <span class="customer-welcome-label">
+                    <i class="bi bi-stars"></i>
+                    WELCOME TO DJUBO
+                </span>
+
+                <h2>{{ greeting }}, {{ currentUser.name }}!</h2>
+
+                <p>
+                    Discover delicious food, explore our menu and
+                    enjoy a delightful dining experience with us.
+                </p>
+
+                <div class="customer-welcome-note">
+                    <i class="bi bi-heart-fill"></i>
+                    Good food. Great moments. Always.
+                </div>
+
+            </div>
+
+            <div class="customer-welcome-image">
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85"
+                    alt="Freshly prepared restaurant food">
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="customer-section">
+
+            <div class="customer-section-heading">
+                <div>
+                    <h5>Quick Actions</h5>
+                    <p>Everything you need, just a click away.</p>
+                </div>
+
+                <span class="customer-date">
+                    <i class="bi bi-calendar3"></i>
+                    {{ currentDate | date:'dd MMM yyyy' }}
+                </span>
+            </div>
+
+            <div class="customer-quick-actions">
+
+                <!-- Actions with links -->
+                <a ng-repeat="action in quickActions"
+                   ng-if="action.link"
+                   ng-href="{{ action.link }}"
+                   class="customer-action-card">
+
+                    <div class="customer-action-icon"
+                         ng-class="'action-' + action.color">
+
+                        <i class="bi" ng-class="action.icon"></i>
+
+                    </div>
+
+                    <div class="customer-action-details">
+                        <h6>{{ action.title }}</h6>
+                        <p>{{ action.description }}</p>
+                    </div>
+
+                    <i class="bi bi-arrow-up-right customer-action-arrow"></i>
+
+                </a>
+
+                <!-- Actions without links -->
+                <div ng-repeat="action in quickActions"
+                     ng-if="!action.link"
+                     class="customer-action-card">
+
+                    <div class="customer-action-icon"
+                         ng-class="'action-' + action.color">
+
+                        <i class="bi" ng-class="action.icon"></i>
+
+                    </div>
+
+                    <div class="customer-action-details">
+                        <h6>{{ action.title }}</h6>
+                        <p>{{ action.description }}</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Customer Experience Banner -->
+        <section class="customer-experience-banner">
+
+            <div class="customer-experience-image">
+                <img
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+                    alt="Restaurant dining experience">
+            </div>
+
+            <div class="customer-experience-content">
+
+                <span class="experience-label">
+                    YOUR DINING EXPERIENCE
+                </span>
+
+                <h3>Make Every Meal a Special Moment</h3>
+
+                <p>
+                    Enjoy delicious food, a welcoming atmosphere
+                    and memorable moments with DJUBO.
+                </p>
+
+                <div class="experience-features">
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Quality Food
+                    </span>
+
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Great Experience
+                    </span>
+
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Friendly Service
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Offers and Updates -->
+        <section class="customer-updates-section">
+
+            <div class="customer-section-heading">
+                <div>
+                    <h5>Offers & Updates</h5>
+                    <p>Stay connected with the latest from DJUBO.</p>
+                </div>
+
+                <div class="customer-update-icon">
+                    <i class="bi bi-megaphone"></i>
+                </div>
+            </div>
+
+            <div class="customer-update-card">
+
+                <div class="customer-update-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=900&q=85"
+                        alt="Delicious food served at a restaurant">
+                </div>
+
+                <div class="customer-update-content">
+
+                    <span class="customer-update-tag">
+                        <i class="bi bi-stars"></i>
+                        CUSTOMER UPDATE
+                    </span>
+
+                    <h6>Something Delicious Is Waiting for You!</h6>
+
+                    <p>
+                        Explore our food offerings and enjoy a
+                        delightful experience on your next visit.
+                        We look forward to serving you.
+                    </p>
+
+                    <span class="customer-update-date">
+                        <i class="bi bi-calendar3"></i>
+                        {{ currentDate | date:'dd MMMM yyyy' }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="customer-dashboard-footer">
+            <p>© 2026 DJUBO POS. All rights reserved.</p>
+            <span>Made for a delightful dining experience.</span>
+        </footer>
+
+    </main>
+
+</div>

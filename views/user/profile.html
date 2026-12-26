@@ -1,0 +1,362 @@
+
+<div class="dashboard-layout profile-layout">
+
+    <!-- SIDEBAR -->
+    <div ng-controller="SidebarController"
+         ng-include="sidebarTemplate">
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- NAVBAR -->
+        <div ng-controller="NavbarController"
+             ng-include="'views/shared/components/navbar.html'">
+        </div>
+
+        <main class="container-fluid profile-page py-4">
+
+            <!-- PAGE HEADER -->
+            <div class="profile-page-heading mb-4">
+                <div>
+                    <h3 class="fw-bold mb-1">My Profile</h3>
+                    <p class="text-muted mb-0">
+                        Manage your personal information and address.
+                    </p>
+                </div>
+
+                <div class="profile-heading-icon">
+                    <i class="bi bi-person-gear"></i>
+                </div>
+            </div>
+
+            <!-- LOADING -->
+            <div ng-if="isLoading" class="profile-loading">
+                <div class="spinner-border text-primary"></div>
+                <p class="mt-3 text-muted">Loading your profile...</p>
+            </div>
+
+            <div ng-if="!isLoading">
+
+                <!-- MESSAGES -->
+                <div ng-if="errorMessage"
+                     class="alert alert-danger">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    {{ errorMessage }}
+                </div>
+
+                <div ng-if="successMessage"
+                     class="alert alert-success">
+                    <i class="bi bi-check-circle me-2"></i>
+                    {{ successMessage }}
+                </div>
+
+                <!-- PROFILE HEADER CARD -->
+                <div class="profile-cover-card mb-4">
+
+                    <div class="profile-avatar">
+                        {{ (profile.name || 'U').charAt(0).toUpperCase() }}
+                    </div>
+
+                    <div class="profile-user-info">
+                        <h4 class="mb-1 fw-bold">
+                            {{ profile.name || 'User Name' }}
+                        </h4>
+
+                        <p class="mb-2">
+                            <i class="bi bi-envelope me-2"></i>
+                            {{ profile.email }}
+                        </p>
+
+                        <span class="profile-role">
+                            <i class="bi bi-person-check me-1"></i>
+                            Registered User
+                        </span>
+                    </div>
+
+                    <div class="profile-status">
+                        <i class="bi bi-shield-check me-1"></i>
+                        My Account
+                    </div>
+
+                </div>
+
+                <!-- PROFILE FORM -->
+                <form ng-submit="updateProfile()">
+
+                    <div class="row g-4">
+
+                        <!-- PERSONAL INFORMATION -->
+                        <div class="col-lg-6">
+
+                            <div class="profile-section-card h-100">
+
+                                <div class="profile-section-heading">
+                                    <div class="profile-section-icon">
+                                        <i class="bi bi-person-vcard"></i>
+                                    </div>
+
+                                    <div>
+                                        <h5 class="mb-1 fw-bold">
+                                            Personal Information
+                                        </h5>
+                                        <p class="text-muted mb-0">
+                                            Your basic contact details
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-form-fields">
+
+                                    <div class="mb-3">
+                                        <label class="profile-label">
+                                            Full Name
+                                        </label>
+
+                                        <div class="profile-input-wrapper">
+                                            <i class="bi bi-person"></i>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   ng-model="profile.name"
+                                                   placeholder="Enter full name"
+                                                   required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="profile-label">
+                                            Email Address
+                                        </label>
+
+                                        <div class="profile-input-wrapper">
+                                            <i class="bi bi-envelope"></i>
+                                            <input type="email"
+                                                   class="form-control"
+                                                   ng-model="profile.email"
+                                                   readonly>
+                                        </div>
+
+                                        <small class="text-muted">
+                                            Email cannot be changed.
+                                        </small>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="profile-label">
+                                            Mobile Number
+                                        </label>
+
+                                        <div class="profile-input-wrapper">
+                                            <i class="bi bi-telephone"></i>
+                                            <input type="tel"
+                                                   class="form-control"
+                                                   ng-model="profile.phone"
+                                                   placeholder="10-digit mobile number"
+                                                   maxlength="10"
+                                                   required>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ADDRESS INFORMATION -->
+                        <div class="col-lg-6">
+
+                            <div class="profile-section-card h-100">
+
+                                <div class="profile-section-heading">
+                                    <div class="profile-section-icon address-icon">
+                                        <i class="bi bi-geo-alt"></i>
+                                    </div>
+
+                                    <div>
+                                        <h5 class="mb-1 fw-bold">
+                                            Address Information
+                                        </h5>
+                                        <p class="text-muted mb-0">
+                                            Your residential address
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-form-fields">
+
+                                    <div class="mb-3">
+                                        <label class="profile-label">
+                                            Complete Address
+                                        </label>
+
+                                        <div class="profile-input-wrapper profile-textarea">
+                                            <i class="bi bi-house"></i>
+                                            <textarea class="form-control"
+                                                      rows="3"
+                                                      ng-model="profile.address"
+                                                      placeholder="House number, street, sector..."></textarea>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SAVE BUTTON -->
+                    <div class="profile-save-area mt-4">
+
+                        <p class="text-muted mb-0">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Keep your profile information up to date.
+                        </p>
+
+                        <button type="submit"
+                                class="btn profile-save-btn"
+                                ng-disabled="isSaving">
+
+                            <span ng-if="isSaving"
+                                  class="spinner-border spinner-border-sm me-2">
+                            </span>
+
+                            <i ng-if="!isSaving"
+                               class="bi bi-check2-circle me-2"></i>
+
+                            {{ isSaving ? 'Saving Changes...' : 'Save Changes' }}
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- CHANGE PASSWORD SECTION -->
+
+<div class="profile-section-card mt-4">
+
+    <div class="profile-section-heading">
+
+        <div class="profile-section-icon">
+            <i class="bi bi-shield-lock"></i>
+        </div>
+
+        <div>
+            <h5 class="mb-1 fw-bold">Change Password</h5>
+            <p class="text-muted mb-0">
+                Update your account password securely.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="profile-form-fields">
+
+        <div ng-if="passwordError"
+             class="alert alert-danger">
+            {{ passwordError }}
+        </div>
+
+        <div ng-if="passwordSuccess"
+             class="alert alert-success">
+            {{ passwordSuccess }}
+        </div>
+
+        <form ng-submit="updatePassword()">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <label class="profile-label">
+                        Current Password
+                    </label>
+
+                    <div class="profile-input-wrapper">
+                        <i class="bi bi-lock"></i>
+
+                        <input type="password"
+                               class="form-control"
+                               ng-model="passwordData.currentPassword"
+                               placeholder="Current password"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label class="profile-label">
+                        New Password
+                    </label>
+
+                    <div class="profile-input-wrapper">
+                        <i class="bi bi-lock-fill"></i>
+
+                        <input type="password"
+                               class="form-control"
+                               ng-model="passwordData.newPassword"
+                               placeholder="New password"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label class="profile-label">
+                        Confirm New Password
+                    </label>
+
+                    <div class="profile-input-wrapper">
+                        <i class="bi bi-shield-check"></i>
+
+                        <input type="password"
+                               class="form-control"
+                               ng-model="passwordData.confirmPassword"
+                               placeholder="Confirm new password"
+                               required>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="profile-save-area mt-4">
+
+                <button type="submit"
+                        class="btn profile-save-btn"
+                        ng-disabled="isChangingPassword">
+
+                    <span ng-if="isChangingPassword"
+                          class="spinner-border spinner-border-sm me-2">
+                    </span>
+
+                    <i ng-if="!isChangingPassword"
+                       class="bi bi-key me-2"></i>
+
+                    {{ isChangingPassword ? 'Updating Password...' : 'Change Password' }}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>

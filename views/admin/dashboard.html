@@ -1,0 +1,511 @@
+    <!-- Fixed Top Navbar -->
+    <!-- AngularJS Shared Navbar -->
+<div ng-controller="NavbarController"
+     ng-include="navbarTemplate">
+</div>
+
+
+    <!-- Mobile Sidebar Overlay -->
+
+
+    <div class="dashboard-layout">
+
+    <!-- Common Sidebar -->
+    <div ng-controller="SidebarController"
+     ng-include="sidebarTemplate">
+</div>
+
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Monitor orders, sales, tables and daily operations from one place.</p>
+                </div>
+
+            </div>
+
+
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-tag">POS OPERATIONS</span>
+
+                    <h2>{{ greeting }}, {{ currentUser.name }}!</h2>
+
+                    <p>
+                        Stay on top of orders, sales, table activity and your daily operations.
+                    </p>
+
+                    <a href="#!/orders" class="welcome-button">
+                        Manage Orders
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div
+                    class="welcome-visual"
+                    role="img"
+                    aria-label="Restaurant dining area">
+                </div>
+
+            </section>
+
+
+            <!-- Today's Overview -->
+            <section class="overview-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h5>Today's Overview</h5>
+                        <p>A quick snapshot of your POS activity</p>
+                    </div>
+
+                    <span class="today-label">
+                        <i class="bi bi-calendar3"></i>
+                        <span> {{ currentDate | date:'EEEE, dd MMMM yyyy' }} </span>
+                    </span>
+
+                </div>
+
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <div class="overview-card revenue-overview">
+
+                            <div class="overview-icon">
+                                <i class="bi bi-currency-rupee"></i>
+                            </div>
+
+                            <div>
+                                <span>Total Revenue</span>
+                                <h4>{{ overview.total_revenue | currency:'₹':0 }}</h4>
+                                <small>Today's total earnings</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="overview-card completed-overview">
+
+                            <div class="overview-icon">
+                                <i class="bi bi-check2-circle"></i>
+                            </div>
+
+                            <div>
+                                <span>Completed Orders</span>
+                                <h4>{{ overview.completed_orders }}</h4>
+                                <small>Successfully served</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="overview-card average-overview">
+
+                            <div class="overview-icon">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+
+                            <div>
+                                <span>Average Order Value</span>
+                                <h4>{{ overview.average_order_value | currency:'₹':0 }}</h4>
+                                <small>Average per order</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Business Summary -->
+            <section class="summary-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h5>Business Summary</h5>
+                        <p>A clear view of today's POS performance</p>
+                    </div>
+
+                </div>
+
+
+                <div class="row g-3">
+
+                    <div class="col-sm-6 col-xl-3">
+
+                        <div class="summary-card orders-card">
+
+                            <div class="summary-top">
+                                <span>Total Orders</span>
+
+                                <div class="summary-icon">
+                                    <i class="bi bi-receipt"></i>
+                                </div>
+                            </div>
+
+                            <h3>{{ overview.total_orders }}</h3>
+                            <small>Orders received today</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-sm-6 col-xl-3">
+
+                        <div class="summary-card sales-card">
+
+                            <div class="summary-top">
+                                <span>Today's Sales</span>
+
+                                <div class="summary-icon">
+                                    <i class="bi bi-currency-rupee"></i>
+                                </div>
+                            </div>
+
+                            <h3>{{ overview.today_sales | currency:'₹':0 }}</h3>
+                            <small>Total sales today</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-sm-6 col-xl-3">
+
+                        <div class="summary-card tables-card">
+
+                            <div class="summary-top">
+                                <span>Available Tables</span>
+
+                                <div class="summary-icon">
+                                    <i class="bi bi-grid"></i>
+                                </div>
+                            </div>
+
+                            <h3>
+    {{ overview.available_tables }}
+    <small>/ {{ overview.total_tables }}</small>
+</h3>
+                            <small>Tables currently available</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-sm-6 col-xl-3">
+
+                        <div class="summary-card pending-card">
+
+                            <div class="summary-top">
+                                <span>Pending Orders</span>
+
+                                <div class="summary-icon">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                            </div>
+
+                            <h3>{{ overview.pending_orders }}</h3>
+                            <small>Orders in progress</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Sales Analytics and Order Status -->
+            <section class="row g-3 dashboard-middle">
+
+
+                <!-- Sales Analytics -->
+                <div class="col-xl-8 col-lg-7">
+
+                    <div class="content-card sales-analytics">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <h5>Sales Analytics</h5>
+                                <p id="salesDescription">
+                                    {{ salesDescription }}
+                                </p>
+                            </div>
+
+                            <select id="salesFilter"
+                                    class="sales-filter form-select"
+                                    ng-model="salesPeriod"
+                                    ng-change="updateSalesChart()">
+
+    <option value="7days">Last 7 Days</option>
+    <option value="30days">Last 30 Days</option>
+    <option value="month">This Month</option>
+
+</select>
+
+                        </div>
+
+
+                        <div class="sales-chart">
+
+<div class="chart-y-axis">
+    <span ng-repeat="label in chartAxisLabels">
+        {{ label }}
+    </span>
+</div>
+
+
+                            <div class="chart-content">
+
+                                <div class="chart-grid">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <!-- Chart bars generated using jQuery -->
+                                <div id="chartBars">
+
+    <div class="chart-column" ng-repeat="item in chartItems">
+
+        <div class="chart-bar"
+             ng-class="{ 'highlight-bar': item.isHighest }"
+              ng-style="{ 'height': (item.value / chartMaxValue * 100) + '%' }">
+        </div>
+
+        <span>{{ item.label }}</span>
+
+    </div>
+
+</div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Order Status -->
+                <div class="col-xl-4 col-lg-5">
+
+                    <div class="content-card order-status-card">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <h5>Order Status</h5>
+                                <p>Today's order breakdown</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="order-status-list">
+
+                            <div class="status-item">
+
+                                <div class="status-name">
+                                    <span class="status-dot completed-dot"></span>
+                                    <span>Completed</span>
+                                </div>
+
+                                <strong>{{ orderStatus.completed }}</strong>
+
+                            </div>
+
+
+                            <div class="status-item">
+
+                                <div class="status-name">
+                                    <span class="status-dot preparing-dot"></span>
+                                    <span>Preparing</span>
+                                </div>
+
+                                <strong>{{ orderStatus.preparing }}</strong>
+
+                            </div>
+
+
+                            <div class="status-item">
+
+                                <div class="status-name">
+                                    <span class="status-dot pending-dot"></span>
+                                    <span>Pending</span>
+                                </div>
+
+                                <strong>{{ orderStatus.pending }}</strong>
+
+                            </div>
+
+                            <div class="status-item">
+
+    <div class="status-name">
+        <span class="status-dot ready-dot"></span>
+        <span>Ready</span>
+    </div>
+
+    <strong>{{ orderStatus.ready }}</strong>
+
+</div>
+
+
+                            <div class="status-item">
+
+                                <div class="status-name">
+                                    <span class="status-dot cancelled-dot"></span>
+                                    <span>Cancelled</span>
+                                </div>
+
+                                <strong>{{ orderStatus.cancelled }}</strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <a href="#!/orders" class="view-link">
+                            View all orders
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Orders -->
+            <section class="content-card recent-orders-section">
+
+                <div class="recent-orders-heading">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h5>Recent Orders</h5>
+                            <p>Latest orders processed through your POS</p>
+                        </div>
+
+                        <a href="pages/orders.html" class="view-link">
+                            View All
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- Order Search -->
+                    <div class="order-search">
+
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="search"
+                            id="orderSearch"
+                            ng-model="orderSearch"
+                            class="form-control form-control-sm"
+                            placeholder="Search orders..."
+                            aria-label="Search recent orders">
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table orders-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Order Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+
+
+<tbody id="recentOrdersBody">
+
+    <tr ng-repeat="order in recentOrders | filter:orderSearch">
+
+        <td class="order-id">{{ order.id }}</td>
+
+        <td>{{ order.customer }}</td>
+
+        <td>{{ order.type }}</td>
+
+        <td>{{ order.amount }}</td>
+
+        <td>
+            <span class="status-badge"
+                  ng-class="order.statusClass">
+                {{ order.status }}
+            </span>
+        </td>
+
+    </tr>
+
+</tbody>
+
+                    </table>
+
+                </div>
+
+
+<p id="noOrdersMessage"
+   ng-if="(recentOrders | filter:orderSearch).length === 0">
+
+    No matching orders found.
+
+</p>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                <p>© 2026 DJUBO POS. All rights reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>

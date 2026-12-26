@@ -1,0 +1,627 @@
+
+/* ==========================================
+   DJUBO POS - KITCHEN DASHBOARD
+   Page-specific CSS
+========================================== */
+
+.kitchen-page {
+    --kitchen-primary: #4568b2;
+    --kitchen-primary-dark: #304d8d;
+    --kitchen-sidebar: #17243b;
+    --kitchen-background: #eef2f8;
+    --kitchen-text: #26344a;
+    --kitchen-muted: #7b8799;
+    --kitchen-border: #e8edf4;
+    --kitchen-white: #ffffff;
+
+    min-height: 100vh;
+    background: var(--kitchen-background);
+    color: var(--kitchen-text);
+}
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.kitchen-page .kitchen-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kitchen-page .kitchen-page-heading h1 {
+    margin: 0 0 7px;
+    color: var(--kitchen-sidebar);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.kitchen-page .kitchen-page-heading p {
+    margin: 0;
+    color: var(--kitchen-muted);
+    font-size: 13px;
+}
+
+.kitchen-page .kitchen-header-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--kitchen-white);
+    border: 1px solid var(--kitchen-border);
+    border-radius: 9px;
+    color: var(--kitchen-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   KITCHEN OVERVIEW
+========================================== */
+
+.kitchen-page .kitchen-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.kitchen-page .kitchen-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 110px;
+    padding: 20px;
+    background: var(--kitchen-white);
+    border: 1px solid var(--kitchen-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(23, 36, 59, 0.04);
+}
+
+.kitchen-page .kitchen-stat-icon {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.kitchen-page .new-icon {
+    background: #eaf0ff;
+    color: #4568b2;
+}
+
+.kitchen-page .preparing-icon {
+    background: #fff1e5;
+    color: #e58a35;
+}
+
+.kitchen-page .ready-icon {
+    background: #e7f7ef;
+    color: #239b62;
+}
+
+.kitchen-page .completed-icon {
+    background: #eeeaff;
+    color: #8063c7;
+}
+
+.kitchen-page .kitchen-stat-card p {
+    margin: 0 0 6px;
+    color: var(--kitchen-muted);
+    font-size: 12px;
+}
+
+.kitchen-page .kitchen-stat-card h3 {
+    margin: 0;
+    color: var(--kitchen-sidebar);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   ORDERS SECTION
+========================================== */
+
+.kitchen-page .kitchen-orders-section {
+    margin-bottom: 30px;
+}
+
+.kitchen-page .kitchen-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.kitchen-page .kitchen-section-heading h5 {
+    margin: 0 0 6px;
+    color: var(--kitchen-sidebar);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.kitchen-page .kitchen-section-heading p {
+    margin: 0;
+    color: var(--kitchen-muted);
+    font-size: 13px;
+}
+
+.kitchen-page .kitchen-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    background: var(--kitchen-white);
+    border: 1px solid var(--kitchen-border);
+    border-radius: 8px;
+    color: var(--kitchen-primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.kitchen-page .kitchen-refresh-btn:hover {
+    background: var(--kitchen-primary);
+    border-color: var(--kitchen-primary);
+    color: var(--kitchen-white);
+}
+
+/* ==========================================
+   FILTER BAR
+========================================== */
+
+.kitchen-page .kitchen-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--kitchen-white);
+    border: 1px solid var(--kitchen-border);
+    border-radius: 12px;
+}
+
+.kitchen-page .kitchen-status-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.kitchen-page .kitchen-status-filters button {
+    padding: 8px 13px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: var(--kitchen-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.kitchen-page .kitchen-status-filters button:hover {
+    background: #f0f4fc;
+    color: var(--kitchen-primary);
+}
+
+.kitchen-page .kitchen-status-filters button.active {
+    background: var(--kitchen-primary);
+    border-color: var(--kitchen-primary);
+    color: var(--kitchen-white);
+}
+
+.kitchen-page .kitchen-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 260px;
+    max-width: 100%;
+    padding: 9px 12px;
+    background: #f8f9fc;
+    border: 1px solid var(--kitchen-border);
+    border-radius: 8px;
+    color: var(--kitchen-muted);
+}
+
+.kitchen-page .kitchen-search input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--kitchen-text);
+    font-size: 12px;
+}
+
+.kitchen-page .kitchen-search input::placeholder {
+    color: #a0aabb;
+}
+
+/* ==========================================
+   ORDER CARDS GRID
+========================================== */
+
+.kitchen-page .kitchen-orders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+}
+
+.kitchen-page .kitchen-order-card {
+    min-width: 0;
+    padding: 20px;
+    background: var(--kitchen-white);
+    border: 1px solid var(--kitchen-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(23, 36, 59, 0.04);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kitchen-page .kitchen-order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(23, 36, 59, 0.08);
+}
+
+/* ==========================================
+   ORDER HEADER
+========================================== */
+
+.kitchen-page .kitchen-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--kitchen-border);
+}
+
+.kitchen-page .kitchen-order-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #9aa5b4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.kitchen-page .kitchen-order-header h6 {
+    margin: 0;
+    color: var(--kitchen-sidebar);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.kitchen-page .kitchen-order-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.kitchen-page .status-new {
+    background: #eaf0ff;
+    color: #4568b2;
+}
+
+.kitchen-page .status-preparing {
+    background: #fff1e5;
+    color: #d47b27;
+}
+
+.kitchen-page .status-ready {
+    background: #e7f7ef;
+    color: #239b62;
+}
+
+.kitchen-page .status-completed {
+    background: #eeeaff;
+    color: #8063c7;
+}
+
+/* ==========================================
+   ORDER INFORMATION
+========================================== */
+
+.kitchen-page .kitchen-order-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 15px 0;
+}
+
+.kitchen-page .kitchen-order-info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--kitchen-muted);
+    font-size: 11px;
+}
+
+.kitchen-page .kitchen-order-info i {
+    color: var(--kitchen-primary);
+    font-size: 13px;
+}
+
+/* ==========================================
+   ORDER ITEMS
+========================================== */
+
+.kitchen-page .kitchen-order-items {
+    padding: 14px;
+    background: #f8f9fc;
+    border-radius: 10px;
+}
+
+.kitchen-page .kitchen-order-items h6 {
+    margin: 0 0 12px;
+    color: var(--kitchen-sidebar);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.kitchen-page .kitchen-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e9edf3;
+}
+
+.kitchen-page .kitchen-item-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.kitchen-page .kitchen-item-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.kitchen-page .kitchen-item-row span {
+    color: var(--kitchen-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.kitchen-page .kitchen-item-row small {
+    color: var(--kitchen-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.kitchen-page .kitchen-item-row strong {
+    color: var(--kitchen-primary);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   SPECIAL INSTRUCTIONS
+========================================== */
+
+.kitchen-page .kitchen-instructions {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 13px;
+    padding: 11px 12px;
+    background: #fff8e9;
+    border: 1px solid #f5e8c8;
+    border-radius: 8px;
+    color: #9b762d;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.kitchen-page .kitchen-instructions i {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ==========================================
+   ORDER ACTION BUTTONS
+========================================== */
+
+.kitchen-page .kitchen-order-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 17px;
+}
+
+.kitchen-page .kitchen-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.kitchen-page .preparing-btn {
+    background: #fff1e5;
+    color: #cf7728;
+}
+
+.kitchen-page .preparing-btn:hover {
+    background: #e58a35;
+    color: var(--kitchen-white);
+}
+
+.kitchen-page .ready-btn {
+    background: #eaf0ff;
+    color: var(--kitchen-primary);
+}
+
+.kitchen-page .ready-btn:hover {
+    background: var(--kitchen-primary);
+    color: var(--kitchen-white);
+}
+
+.kitchen-page .completed-btn {
+    background: #e7f7ef;
+    color: #239b62;
+}
+
+.kitchen-page .completed-btn:hover {
+    background: #239b62;
+    color: var(--kitchen-white);
+}
+
+.kitchen-page .kitchen-completed-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #239b62;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.kitchen-page .kitchen-empty-state {
+    padding: 55px 20px;
+    text-align: center;
+    background: var(--kitchen-white);
+    border: 1px dashed #d5dce7;
+    border-radius: 14px;
+}
+
+.kitchen-page .kitchen-empty-state > i {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #aab5c5;
+    font-size: 42px;
+}
+
+.kitchen-page .kitchen-empty-state h5 {
+    margin: 0 0 8px;
+    color: var(--kitchen-sidebar);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.kitchen-page .kitchen-empty-state p {
+    margin: 0;
+    color: var(--kitchen-muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.kitchen-page .kitchen-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 0 10px;
+    border-top: 1px solid #dfe5ee;
+}
+
+.kitchen-page .kitchen-footer p,
+.kitchen-page .kitchen-footer span {
+    margin: 0;
+    color: var(--kitchen-muted);
+    font-size: 11px;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+    .kitchen-page .kitchen-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kitchen-page .kitchen-orders-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+    .kitchen-page .kitchen-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .kitchen-page .kitchen-filter-bar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .kitchen-page .kitchen-search {
+        width: 100%;
+    }
+
+    .kitchen-page .kitchen-section-heading h5 {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 520px) {
+    .kitchen-page .kitchen-overview {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .kitchen-page .kitchen-stat-card {
+        min-height: 90px;
+        padding: 15px;
+    }
+
+    .kitchen-page .kitchen-page-heading h1 {
+        font-size: 23px;
+    }
+
+    .kitchen-page .kitchen-status-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kitchen-page .kitchen-status-filters button {
+        text-align: center;
+    }
+
+    .kitchen-page .kitchen-order-card {
+        padding: 15px;
+    }
+
+    .kitchen-page .kitchen-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

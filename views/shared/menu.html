@@ -1,0 +1,894 @@
+<div class="dashboard-layout">
+
+    <!-- Shared AngularJS Sidebar -->
+    <div ng-controller="SidebarController"
+         ng-include="sidebarTemplate">
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- AngularJS Shared Navbar -->
+        <div ng-controller="NavbarController"
+             ng-include="navbarTemplate">
+        </div>
+
+        <!-- Page Header -->
+        <header class="page-header">
+
+            <div>
+                <h1>Menu Management</h1>
+                <p>Manage food items, categories, prices and availability.</p>
+            </div>
+
+        </header>
+
+
+        <!-- Menu Overview -->
+        <!-- Menu Overview -->
+        <section class="module-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Menu Overview</h2>
+                    <p>A quick summary of your restaurant menu.</p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <!-- ADMIN: Existing Summary Cards -->
+                <div class="col-12 col-sm-6 col-xl-3" ng-if="isAdmin">
+                    <div class="component-stat-card">
+                        <div class="component-stat-icon blue-icon">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+                        <div>
+                            <p>Total Menu Items</p>
+                            <h3>{{ menuStats.totalItems }}</h3>
+                            <small>Across all categories</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3" ng-if="isAdmin">
+                    <div class="component-stat-card">
+                        <div class="component-stat-icon green-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div>
+                            <p>Available Items</p>
+                            <h3>{{ menuStats.availableItems }}</h3>
+                            <small>Currently available</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3" ng-if="isAdmin">
+                    <div class="component-stat-card">
+                        <div class="component-stat-icon orange-icon">
+                            <i class="bi bi-slash-circle"></i>
+                        </div>
+                        <div>
+                            <p>Unavailable Items</p>
+                            <h3>{{ menuStats.unavailableItems }}</h3>
+                            <small>Currently out of stock</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3" ng-if="isAdmin">
+                    <div class="component-stat-card">
+                        <div class="component-stat-icon purple-icon">
+                            <i class="bi bi-tags"></i>
+                        </div>
+                        <div>
+                            <p>Categories</p>
+                            <h3>{{ menuStats.totalCategories }}</h3>
+                            <small>Food and beverages</small>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- USER: Clickable Summary Cards -->
+                <div class="col-12 col-sm-6 col-xl-4" ng-if="!isAdmin">
+                    <div class="component-stat-card"
+                         ng-class="{ 'selected-category': selectedMenuView === 'all' }"
+                         ng-click="setMenuView('all')"
+                         role="button"
+                         style="cursor: pointer;">
+
+                        <div class="component-stat-icon blue-icon">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+
+                        <div>
+                            <p>Total Menu Items</p>
+                            <h3>{{ menuStats.totalItems }}</h3>
+                            <small>View all menu items</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-4" ng-if="!isAdmin">
+                    <div class="component-stat-card"
+                         ng-class="{ 'selected-category': selectedMenuView === 'available' }"
+                         ng-click="setMenuView('available')"
+                         role="button"
+                         style="cursor: pointer;">
+
+                        <div class="component-stat-icon green-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+
+                        <div>
+                            <p>Available Items</p>
+                            <h3>{{ menuStats.availableItems }}</h3>
+                            <small>View available items</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-4" ng-if="!isAdmin">
+                    <div class="component-stat-card"
+                         ng-class="{ 'selected-category': selectedMenuView === 'unavailable' }"
+                         ng-click="setMenuView('unavailable')"
+                         role="button"
+                         style="cursor: pointer;">
+
+                        <div class="component-stat-icon orange-icon">
+                            <i class="bi bi-slash-circle"></i>
+                        </div>
+
+                        <div>
+                            <p>Unavailable Items</p>
+                            <h3>{{ menuStats.unavailableItems }}</h3>
+                            <small>View unavailable items</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Menu Categories -->
+        <section class="module-section component-panel" ng-if="isAdmin">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Menu Categories</h2>
+                    <p>Organize your menu items by category.</p>
+                </div>
+
+                <button type="button"
+                        class="component-primary-btn"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addCategoryModal">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Category
+                </button>
+            </div>
+
+
+            <div class="row g-3">
+
+                <!-- All Items -->
+                <div class="col-6 col-md-4 col-xl-2">
+
+                    <div
+                            class="category-card"
+                            ng-class="{'selected-category': selectedCategory === 'all'}"
+                            ng-click="selectedCategory = 'all'">
+
+                        <div class="category-icon category-blue">
+                            <i class="bi bi-grid"></i>
+                        </div>
+
+                        <h5>All Items</h5>
+                        <p>{{ menuItems.length }} items</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Dynamic Categories -->
+                <div class="col-6 col-md-4 col-xl-2"
+                     ng-repeat="category in categories track by category.id">
+
+                    <div class="category-card"
+                         ng-class="{'selected-category': selectedCategory === category.name}"
+                         ng-click="selectedCategory = category.name"
+                         style="position: relative;">
+
+
+<!-- Delete Category Button -->
+<button type="button"
+        class="btn btn-sm btn-outline-danger"
+        style="position:absolute; top:8px; right:8px; z-index:2;"
+        ng-click="openDeleteCategoryModal(category); $event.stopPropagation();"
+        title="Delete Category">
+
+    <i class="bi bi-trash"></i>
+</button>
+
+                        <div class="category-icon category-orange">
+                            <i class="bi bi-egg-fried"></i>
+                        </div>
+
+                        <h5>{{ category.name }}</h5>
+
+                        <p>
+                            {{ (menuItems | filter:{category: category.name}).length }}
+                            items
+                        </p>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Add Category Modal -->
+        <div class="modal fade"
+             id="addCategoryModal"
+             tabindex="-1"
+             aria-labelledby="addCategoryModalLabel"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <form ng-submit="addCategory()">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="addCategoryModalLabel">
+                                <i class="bi bi-tags me-2"></i>
+                                Add New Category
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close">
+                            </button>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="mb-3">
+                                <label for="categoryName" class="form-label">
+                                    Category Name
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="categoryName"
+                                       ng-model="newCategoryName"
+                                       placeholder="Enter category name"
+                                       maxlength="50"
+                                       required>
+                            </div>
+
+                            <div class="text-danger small"
+                                 ng-if="categoryError">
+                                {{ categoryError }}
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancel
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-primary"
+                                    ng-disabled="isAddingCategory">
+                        <span ng-if="!isAddingCategory">
+                            Save Category
+                        </span>
+
+                                <span ng-if="isAddingCategory">
+                            Saving...
+                        </span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+
+<!-- Delete Category Confirmation Modal -->
+<div class="modal fade"
+     id="deleteCategoryModal"
+     tabindex="-1"
+     aria-labelledby="deleteCategoryModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteCategoryModalLabel">
+                    <i class="bi bi-trash me-2"></i>
+                    Delete Category
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                Are you sure you want to delete
+                <strong>{{ categoryToDelete.name }}</strong>?
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        ng-click="deleteCategory()"
+                        ng-disabled="isDeletingCategory">
+
+                    {{ isDeletingCategory ? 'Deleting...' : 'Delete' }}
+
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+        <!-- Menu Items -->
+        <section class="module-section component-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>{{ isAdmin ? 'Menu Items' : 'Our Menu' }}</h2>
+                    <p>{{ isAdmin ? 'View and manage your restaurant food items.' : 'Explore our food items and add your
+                        choices to cart.' }}</p>
+                </div>
+
+                <!--<button type="button"-->
+                <!--        class="component-primary-btn"-->
+                <!--        ng-if="isAdmin">-->
+                <!--    <i class="bi bi-plus-lg"></i>-->
+                <!--    Add Menu Item-->
+                <!--</button>-->
+            </div>
+
+
+            <!-- Search and Filters -->
+            <div class="component-filters">
+
+                <div class="component-search">
+                    <i class="bi bi-search"></i>
+
+                    <input
+                            type="text"
+                            id="searchInput"
+                            ng-model="searchText"
+                            placeholder="Search menu item...">
+                </div>
+
+                <!-- Category Filter -->
+                <select
+                        id="categoryFilter"
+                        class="form-select"
+                        ng-model="selectedCategory">
+
+                    <option value="all">All Categories</option>
+
+                    <option
+                            ng-repeat="category in categories"
+                            value="{{ category.name }}">
+
+                        {{ category.name }}
+
+                    </option>
+
+                </select>
+
+                <!-- Availability Filter -->
+                <select
+                        id="availabilityFilter"
+                        class="form-select"
+                        ng-model="selectedAvailability">
+
+                    <option value="all">All Availability</option>
+                    <option value="available">Available</option>
+                    <option value="unavailable">Unavailable</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Menu Items Table -->
+            <div class="table-responsive">
+
+                <table class="table component-table align-middle" id="menuTable">
+
+                    <thead>
+                    <tr>
+                        <th>Menu Item</th>
+                        <th>Category</th>
+                        <th>Item Type</th>
+                        <th>Price</th>
+                        <th>Availability</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                    <tr ng-repeat="item in (isAdmin ? menuItems : userMenuItems) | filter:menuFilter track by item.id">
+
+                        <!-- Menu Item -->
+                        <td>
+                            <div class="menu-table-item">
+
+                                <img
+                                        ng-if="item.image"
+                                        ng-src="{{ item.image }}"
+                                        ng-attr-alt="{{ item.item }}"
+                                        class="menu-food-image">
+
+                                <div ng-if="!item.image" class="menu-food-image">
+                                    <i class="bi bi-egg-fried"></i>
+                                </div>
+
+                                <div>
+                                    <strong>{{ item.item }}</strong>
+                                    <small>{{ item.description || '—' }}</small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <!-- Category -->
+                        <td>{{ item.category }}</td>
+
+                        <!-- Item Type -->
+                        <td>
+            <span class="food-type veg-type">
+                {{ item.type || '—' }}
+            </span>
+                        </td>
+
+                        <!-- Price -->
+                        <td class="component-price">
+                            ₹{{ item.price | number:2 }}
+                        </td>
+
+                        <!-- Availability -->
+                        <td>
+            <span
+                    class="component-status"
+                    ng-class="{
+                    'available-status': (item.availability || '').toLowerCase() === 'available',
+                    'unavailable-status': (item.availability || '').toLowerCase() !== 'available'
+                }">
+                {{ item.availability || 'Unknown' }}
+            </span>
+                        </td>
+
+                        <!-- Action -->
+                        <td>
+                            <div ng-if="!isAdmin">
+
+                                <!-- Add Button: Jab item cart mein nahi hai -->
+                                <button
+                                        type="button"
+                                        class="btn btn-sm btn-primary"
+                                        ng-if="getCartQuantity(item.id) === 0"
+                                        ng-click="addToCart(item)"
+                                        ng-disabled="(item.availability || '').toLowerCase() !== 'available'">
+
+                                    <i class="bi bi-cart-plus"></i>
+                                    Add
+                                </button>
+
+                                <!-- Quantity Controls: Jab item cart mein hai -->
+                                <div
+                                        class="d-flex align-items-center gap-2"
+                                        ng-if="getCartQuantity(item.id) > 0">
+
+                                    <button
+                                            type="button"
+                                            class="btn btn-sm btn-outline-primary"
+                                            ng-click="updateQuantity(item, -1)">
+                                        <i class="bi bi-dash-lg"></i>
+                                    </button>
+
+                                    <strong>{{ getCartQuantity(item.id) }}</strong>
+
+                                    <button
+                                            type="button"
+                                            class="btn btn-sm btn-outline-primary"
+                                            ng-click="updateQuantity(item, 1)"
+                                            ng-disabled="(item.availability || '').toLowerCase() !== 'available'">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <!-- Empty State -->
+
+                    <tr ng-if="((isAdmin ? menuItems : userMenuItems) | filter:menuFilter).length === 0">
+                        <td colspan="6" class="text-center text-muted py-4">
+
+                            No menu items found.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+            <div class="component-table-footer">
+         <span>
+    Showing {{ ((isAdmin ? menuItems : userMenuItems) | filter:menuFilter).length }}
+    of {{ isAdmin ? menuItems.length : userMenuItems.length }} menu items
+</span>
+
+                <div class="component-pagination">
+                    <button type="button" disabled>Previous</button>
+                    <span>1</span>
+                    <button type="button">Next</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Current Order / Shopping Cart -->
+        <section class="module-section component-panel" ng-if="!isAdmin">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Current Order</h2>
+                    <p>Review your selected food items.</p>
+                </div>
+                <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger"
+                        ng-click="clearCart()"
+                        ng-disabled="cart.length === 0">
+
+                    <i class="bi bi-trash"></i>
+                    Clear Cart
+                </button>
+
+            </div>
+
+
+            <!-- Cart Table -->
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <!-- Cart Items -->
+                    <tr ng-repeat="item in cart track by item.id">
+
+                        <td>
+                            {{ item.name }}
+                        </td>
+
+                        <td>
+                            ₹{{ item.price | number:2 }}
+                        </td>
+
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+
+                                <button
+                                        type="button"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        ng-click="updateQuantity(item, -1)">
+                                    -
+                                </button>
+
+                                <span>{{ item.quantity }}</span>
+
+                                <button
+                                        type="button"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        ng-click="updateQuantity(item, 1)">
+                                    +
+                                </button>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            ₹{{ (item.price * item.quantity) | number:2 }}
+                        </td>
+
+                        <td>
+                            <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-danger"
+                                    ng-click="removeFromCart(item.id)">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    <!-- Empty Cart Message -->
+                    <tr ng-if="cart.length === 0">
+                        <td colspan="5" class="text-center text-muted">
+                            Your cart is empty.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Cart Summary -->
+            <div class="text-end">
+
+                <h6>
+                    Total Items:
+                    <span>{{ cartCount }}</span>
+                </h6>
+
+                <h4>
+                    Subtotal:
+                    <span>{{ cartTotal | number:2 }}</span>
+                </h4>
+                <button
+                        type="button"
+                        class="btn btn-success"
+                        ng-click="checkout()"
+                        ng-disabled="cart.length === 0">
+
+                    Proceed to Checkout
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Handsontable Menu Editor -->
+        <section class="module-section component-panel" ng-if="isAdmin">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Quick Menu Editor</h2>
+                    <p>Edit menu details directly in the table.</p>
+                </div>
+                <button
+                        type="button"
+                        class="component-primary-btn"
+                        ng-click="addMenuRow()">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Menu Item
+                </button>
+
+            </div>
+
+            <div id="menuGrid"></div>
+
+        </section>
+
+
+        <!-- Add Menu Item Form -->
+        <section class="module-section component-panel" ng-if="isAdmin">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Add New Menu Item</h2>
+                    <p>Enter the details of a new food or beverage item.</p>
+                </div>
+            </div>
+
+            <div class="component-form-section">
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Item Name</label>
+<input
+    type="text"
+    class="form-control"
+    id="newItemName"
+    ng-model="newMenuItem.item"
+    placeholder="Enter item name"
+    required>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Category</label>
+
+                        <select
+                                class="form-select"
+                                id="newItemCategory"
+                                ng-model="newMenuItem.category">
+
+                            <option value="">Select category</option>
+
+                            <option
+                                    ng-repeat="category in categories"
+                                    value="{{ category.name }}">
+
+                                {{ category.name }}
+
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Price (₹)</label>
+<input
+    type="number"
+    class="form-control"
+    id="newItemPrice"
+    ng-model="newMenuItem.price"
+    placeholder="Enter price"
+    min="0"
+    required>                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Item Type</label>
+
+ <select
+    class="form-select"
+    id="newItemType"
+    ng-model="newMenuItem.type"
+    required>
+
+    <option value="">Select item type</option>
+    <option value="Veg">Veg</option>
+    <option value="Non-Veg">Non-Veg</option>
+    <option value="Vegan">Vegan</option>
+
+</select>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Availability</label>
+
+<select
+    class="form-select"
+    id="newItemAvailability"
+    ng-model="newMenuItem.availability">
+
+    <option value="Available">Available</option>
+    <option value="Unavailable">Unavailable</option>
+
+</select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Item Description</label>
+
+<textarea
+    id="newItemDescription"
+    class="form-control"
+    ng-model="newMenuItem.description"
+    rows="3"
+    placeholder="Write a short description of the item">
+</textarea>
+                    </div>
+
+                    <div class="col-12">
+
+    <label class="form-label">Item Image</label>
+
+    <input
+        id="newItemImage"
+        type="file"
+        class="form-control"
+        accept="image/*"
+        file-model="newMenuImage">
+
+    <small class="text-muted">
+        Select an image from your computer.
+    </small>
+
+</div>
+                </div>
+
+                <div class="component-form-actions">
+
+                    <button type="reset" class="component-secondary-btn">
+                        Clear Form
+                    </button>
+
+                    <div class="text-danger small mb-2" ng-if="menuItemError">
+    {{ menuItemError }}
+</div>
+
+<button
+    type="button"
+    class="component-primary-btn"
+    ng-click="addNewMenuItem()"
+    ng-disabled="isAddingMenuItem">
+
+    <i class="bi bi-plus-lg"></i>
+
+    {{ isAddingMenuItem ? 'Adding...' : 'Add Menu Item' }}
+
+</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="module-footer">
+            <p>© 2026 DJUBO. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+
+
+
+
+

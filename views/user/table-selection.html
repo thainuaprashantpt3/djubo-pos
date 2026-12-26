@@ -1,0 +1,204 @@
+
+<div ng-controller="NavbarController"
+     ng-include="navbarTemplate"></div>
+
+<div class="dashboard-layout">
+
+    <div ng-controller="SidebarController"
+         ng-include="sidebarTemplate"></div>
+
+    <main class="main-content">
+
+        <div class="tables-page">
+
+            <!-- PAGE HEADER -->
+            <div class="page-header mb-4">
+                <div>
+                    <h2>Select Your Table</h2>
+                    <p class="text-muted">
+                        Choose an available table to continue.
+                    </p>
+                </div>
+
+                <button class="btn btn-outline-primary"
+                        ng-click="loadTables()"
+                        ng-disabled="isLoading">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- ERROR MESSAGE -->
+            <div class="alert alert-danger"
+                 ng-if="errorMessage">
+                {{ errorMessage }}
+            </div>
+
+            <!-- LOADING -->
+            <div class="text-center py-5"
+                 ng-if="isLoading">
+                <div class="spinner-border text-primary"></div>
+                <p class="mt-2">Loading tables...</p>
+            </div>
+
+            <div ng-if="!isLoading">
+
+                <!-- AVAILABLE TABLES -->
+                <section class="mb-4">
+
+                    <h4 class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        Available Tables
+                        <span class="badge bg-success">
+                            {{ availableTables.length }}
+                        </span>
+                    </h4>
+
+                    <div class="row g-3"
+                         ng-if="availableTables.length > 0">
+
+                        <div class="col-md-4 col-lg-3"
+                             ng-repeat="table in availableTables track by table.id">
+
+                            <div class="card h-100 shadow-sm border-success">
+
+                                <div class="card-body">
+
+                                    <h5 class="card-title">
+                                        Table {{ table.tableNumber }}
+                                    </h5>
+
+                                    <p class="text-muted mb-2">
+                                        <i class="bi bi-people"></i>
+                                        Capacity: {{ table.capacity }} persons
+                                    </p>
+
+                                    <span class="badge bg-success">
+                                        {{ table.status }}
+                                    </span>
+
+                                    <button class="btn btn-primary w-100 mt-3"
+                                            ng-click="selectTable(table)"
+                                            ng-disabled="isSelecting">
+                                        <span ng-if="!isSelecting">
+                                            Select Table
+                                        </span>
+
+                                        <span ng-if="isSelecting">
+                                            Selecting...
+                                        </span>
+                                    </button>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <p class="text-muted"
+                       ng-if="availableTables.length === 0">
+                        No available tables at the moment.
+                    </p>
+
+                </section>
+
+                <hr>
+
+                <!-- OCCUPIED TABLES -->
+                <section class="mb-4">
+
+                    <h4 class="mb-3">
+                        <i class="bi bi-person-fill text-danger"></i>
+                        Occupied Tables
+                        <span class="badge bg-danger">
+                            {{ occupiedTables.length }}
+                        </span>
+                    </h4>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4 col-lg-3"
+                             ng-repeat="table in occupiedTables track by table.id">
+
+                            <div class="card h-100 shadow-sm border-danger">
+                                <div class="card-body">
+
+                                    <h5>Table {{ table.tableNumber }}</h5>
+
+                                    <p class="text-muted">
+                                        Capacity: {{ table.capacity }} persons
+                                    </p>
+
+                                    <span class="badge bg-danger">
+                                        {{ table.status }}
+                                    </span>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-muted"
+                       ng-if="occupiedTables.length === 0">
+                        No occupied tables.
+                    </p>
+
+                </section>
+
+                <hr>
+
+                <!-- RESERVED TABLES -->
+                <section class="mb-4">
+
+                    <h4 class="mb-3">
+                        <i class="bi bi-calendar-check text-warning"></i>
+                        Reserved Tables
+                        <span class="badge bg-warning text-dark">
+                            {{ reservedTables.length }}
+                        </span>
+                    </h4>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4 col-lg-3"
+                             ng-repeat="table in reservedTables track by table.id">
+
+                            <div class="card h-100 shadow-sm border-warning">
+                                <div class="card-body">
+
+                                    <h5>Table {{ table.tableNumber }}</h5>
+
+                                    <p class="text-muted">
+                                        Capacity: {{ table.capacity }} persons
+                                    </p>
+
+                                    <span class="badge bg-warning text-dark">
+                                        {{ table.status }}
+                                    </span>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-muted"
+                       ng-if="reservedTables.length === 0">
+                        No reserved tables.
+                    </p>
+
+                </section>
+
+                <hr>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>

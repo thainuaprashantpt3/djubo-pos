@@ -1,0 +1,483 @@
+
+<div class="dashboard-layout checkout-page">
+
+    <!-- Sidebar -->
+    <div ng-controller="SidebarController"
+         ng-include="sidebarTemplate">
+    </div>
+
+    <main class="main-content">
+
+        <!-- Navbar -->
+        <div ng-controller="NavbarController"
+             ng-include="navbarTemplate">
+        </div>
+
+        <!-- Page Header -->
+        <header class="page-header checkout-header">
+            <div>
+                <span class="checkout-eyebrow">ORDER MANAGEMENT</span>
+                <h1>Checkout</h1>
+                <p>Review your items and complete your order.</p>
+            </div>
+
+            <a href="#!/menu" class="btn btn-outline-primary checkout-back-button">
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Menu
+            </a>
+        </header>
+
+        <!-- Checkout Hero -->
+        <section class="checkout-hero">
+
+            <div class="checkout-hero-content">
+                <span class="checkout-hero-tag">
+                    <i class="bi bi-stars me-1"></i>
+                    FRESHLY PREPARED
+                </span>
+
+                <h2>Good food, great moments.</h2>
+
+                <p>
+                    Your favourites are just a few steps away.
+                    Review your order and complete checkout.
+                </p>
+
+                <div class="checkout-hero-features">
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Easy Checkout
+                    </span>
+
+                    <span>
+                        <i class="bi bi-shield-check"></i>
+                        Secure Payment
+                    </span>
+                </div>
+            </div>
+
+            <div class="checkout-hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85"
+                    alt="Freshly prepared restaurant food">
+            </div>
+
+        </section>
+
+        <!-- Loading -->
+        <div class="alert alert-info"
+             ng-if="isLoading">
+            <i class="bi bi-hourglass-split me-2"></i>
+            Loading checkout details...
+        </div>
+
+        <!-- Error -->
+        <div class="alert alert-danger"
+             ng-if="!isLoading && checkoutError">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ checkoutError }}
+        </div>
+
+        <!-- Success -->
+        <div class="alert alert-success"
+             ng-if="checkoutSuccess">
+            <i class="bi bi-check-circle me-2"></i>
+            {{ checkoutSuccess }}
+        </div>
+
+        <div class="row g-4 checkout-content"
+             ng-if="!isLoading">
+
+            <!-- LEFT: ORDER DETAILS -->
+            <div class="col-12 col-xl-7">
+
+                <!-- Order Type -->
+                <section class="checkout-card">
+
+                    <div class="checkout-card-heading">
+                        <div class="checkout-heading-icon">
+                            <i class="bi bi-bag-check"></i>
+                        </div>
+
+                        <div>
+                            <h2>Order Type</h2>
+                            <p>Choose how the customer wants the order.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <!-- Dine In -->
+                        <div class="col-12 col-md-4">
+                            <label class="checkout-option"
+                                   ng-class="{ 'option-selected': checkoutData.type === 'Dine In' }">
+
+                                <input type="radio"
+                                       ng-model="checkoutData.type"
+                                       value="Dine In">
+
+                                <div class="checkout-option-icon dine-icon">
+                                    <i class="bi bi-cup-hot"></i>
+                                </div>
+
+                                <strong>Dine In</strong>
+                                <small>Eat at restaurant</small>
+
+                                <i class="bi bi-check-circle-fill option-check"></i>
+                            </label>
+                        </div>
+
+                        <!-- Takeaway -->
+                        <div class="col-12 col-md-4">
+                            <label class="checkout-option"
+                                   ng-class="{ 'option-selected': checkoutData.type === 'Takeaway' }">
+
+                                <input type="radio"
+                                       ng-model="checkoutData.type"
+                                       value="Takeaway">
+
+                                <div class="checkout-option-icon takeaway-icon">
+                                    <i class="bi bi-bag"></i>
+                                </div>
+
+                                <strong>Takeaway</strong>
+                                <small>Pick up your order</small>
+
+                                <i class="bi bi-check-circle-fill option-check"></i>
+                            </label>
+                        </div>
+
+                        <!-- Delivery -->
+                        <div class="col-12 col-md-4">
+                            <label class="checkout-option"
+                                   ng-class="{ 'option-selected': checkoutData.type === 'Delivery' }">
+
+                                <input type="radio"
+                                       ng-model="checkoutData.type"
+                                       value="Delivery">
+
+                                <div class="checkout-option-icon delivery-icon">
+                                    <i class="bi bi-truck"></i>
+                                </div>
+
+                                <strong>Delivery</strong>
+                                <small>Deliver to address</small>
+
+                                <i class="bi bi-check-circle-fill option-check"></i>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <!-- Table Selection -->
+                    <div class="checkout-field mt-4"
+                         ng-if="checkoutData.type === 'Dine In'">
+
+                        <label class="form-label">
+                            <i class="bi bi-grid me-2"></i>
+                            Select Table <span class="text-danger">*</span>
+                        </label>
+
+                        <select class="form-select"
+                                ng-model="checkoutData.table"
+                                ng-options="table as table.tableNumber for table in availableTables track by table.id"
+                                ng-required="checkoutData.type === 'Dine In'"
+                                ng-disabled="availableTables.length === 0">
+
+                            <option value="">Select an available table</option>
+                        </select>
+
+                        <small class="text-danger"
+                               ng-if="availableTables.length === 0">
+                            No available tables found. Please select another order type.
+                        </small>
+
+                        <small class="text-muted"
+                               ng-if="availableTables.length > 0">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Only currently available tables are displayed.
+                        </small>
+
+                    </div>
+
+                    <div class="checkout-divider"></div>
+
+                    <!-- Customer Details -->
+                    <div class="checkout-card-heading">
+                        <div class="checkout-heading-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div>
+                            <h2>Customer Details</h2>
+                            <p>Enter customer contact information.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Customer Name</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   ng-model="checkoutData.customer"
+                                   placeholder="Enter customer name">
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Phone Number</label>
+
+                            <input type="tel"
+                                   class="form-control"
+                                   ng-model="checkoutData.phone"
+                                   placeholder="10 digit phone number"
+                                   maxlength="10">
+                        </div>
+
+                        <div class="col-12"
+                             ng-if="checkoutData.type === 'Delivery'">
+
+                            <label class="form-label">
+                                Delivery Address <span class="text-danger">*</span>
+                            </label>
+
+                            <textarea class="form-control"
+                                      rows="3"
+                                      ng-model="checkoutData.deliveryAddress"
+                                      placeholder="Enter complete delivery address"></textarea>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Payment Method -->
+                <section class="checkout-card">
+
+                    <div class="checkout-card-heading">
+                        <div class="checkout-heading-icon">
+                            <i class="bi bi-credit-card"></i>
+                        </div>
+
+                        <div>
+                            <h2>Payment Method</h2>
+                            <p>Select how the customer will pay.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <!-- Cash -->
+                        <div class="col-12 col-md-6">
+                            <label class="checkout-option payment-option"
+                                   ng-class="{ 'option-selected': checkoutData.paymentMethod === 'Cash' }">
+
+                                <input type="radio"
+                                       ng-model="checkoutData.paymentMethod"
+                                       value="Cash">
+
+                                <div class="checkout-option-icon cash-icon">
+                                    <i class="bi bi-cash-stack"></i>
+                                </div>
+
+                                <strong>Cash</strong>
+                                <small>Pay at counter</small>
+
+                                <i class="bi bi-check-circle-fill option-check"></i>
+                            </label>
+                        </div>
+
+                        <!-- UPI -->
+                        <div class="col-12 col-md-6">
+                            <label class="checkout-option payment-option"
+                                   ng-class="{ 'option-selected': checkoutData.paymentMethod === 'UPI' }">
+
+                                <input type="radio"
+                                       ng-model="checkoutData.paymentMethod"
+                                       value="UPI">
+
+                                <div class="checkout-option-icon upi-icon">
+                                    <i class="bi bi-phone"></i>
+                                </div>
+
+                                <strong>UPI</strong>
+                                <small>Pay using UPI</small>
+
+                                <i class="bi bi-check-circle-fill option-check"></i>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <!-- Selected Payment Method -->
+                    <div class="selected-payment-info"
+                         ng-if="checkoutData.paymentMethod">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <span>
+                            Selected payment method:
+                            <strong>{{ checkoutData.paymentMethod }}</strong>
+                        </span>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT: ORDER SUMMARY -->
+            <div class="col-12 col-xl-5">
+
+                <section class="checkout-summary-panel">
+
+                    <div class="checkout-card-heading">
+                        <div class="checkout-heading-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <div>
+                            <h2>Order Summary</h2>
+                            <p>{{ cart.length }} item(s) in your cart.</p>
+                        </div>
+                    </div>
+
+                    <!-- Cart Items -->
+                    <div ng-if="cart.length > 0">
+
+                        <div class="checkout-cart-item"
+                             ng-repeat="item in cart track by $index">
+
+                            <div class="checkout-item-icon">
+                                <i class="bi bi-egg-fried"></i>
+                            </div>
+
+                            <div class="checkout-item-details">
+                                <strong>{{ item.name }}</strong>
+
+                                <small>
+                                    ₹{{ item.price | number:2 }}
+                                    × {{ item.quantity }}
+                                </small>
+                            </div>
+
+                            <strong class="checkout-item-total">
+                                ₹{{ item.price * item.quantity | number:2 }}
+                            </strong>
+
+                        </div>
+
+                        <div class="checkout-divider"></div>
+
+                        <!-- Summary -->
+                        <div class="checkout-summary-row">
+                            <span>Total Items</span>
+                            <strong>{{ cartCount }}</strong>
+                        </div>
+
+                        <div class="checkout-summary-row">
+                            <span>Subtotal</span>
+                            <strong>₹{{ cartTotal | number:2 }}</strong>
+                        </div>
+
+                        <div class="checkout-divider"></div>
+
+                        <div class="checkout-total-row">
+                            <span>Total Amount</span>
+                            <strong>₹{{ cartTotal | number:2 }}</strong>
+                        </div>
+
+                        <!-- Order Information -->
+                        <div class="checkout-order-info">
+
+                            <div>
+                                <span>Order Type</span>
+                                <strong>{{ checkoutData.type }}</strong>
+                            </div>
+
+                            <div>
+                                <span>Payment Method</span>
+                                <strong>
+                                    {{ checkoutData.paymentMethod || 'Not selected' }}
+                                </strong>
+                            </div>
+
+                            <div ng-if="checkoutData.type === 'Dine In' && checkoutData.table">
+                                <span>Selected Table</span>
+                                <strong>{{ checkoutData.table.tableNumber }}</strong>
+                            </div>
+
+                        </div>
+
+                        <!-- Place Order -->
+                        <button type="button"
+                                class="btn checkout-place-order-btn"
+                                ng-click="placeOrder()"
+                                ng-disabled="isCheckingOut || cart.length === 0">
+
+                            <span ng-if="!isCheckingOut">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Place Order
+                            </span>
+
+                            <span ng-if="isCheckingOut">
+                                <span class="spinner-border spinner-border-sm me-2"></span>
+                                Processing Order...
+                            </span>
+
+                        </button>
+
+                        <a href="#!/menu"
+                           class="checkout-back-link">
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Continue Shopping
+                        </a>
+
+                    </div>
+
+                    <!-- Empty Cart -->
+                    <div class="checkout-empty-cart"
+                         ng-if="cart.length === 0">
+
+                        <div class="checkout-empty-icon">
+                            <i class="bi bi-cart-x"></i>
+                        </div>
+
+                        <h5>Your cart is empty</h5>
+
+                        <p>
+                            Add some delicious items from the menu to continue.
+                        </p>
+
+                        <a href="#!/menu"
+                           class="btn btn-primary">
+                            <i class="bi bi-shop me-2"></i>
+                            Browse Menu
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- Summary Trust Note -->
+                <div class="checkout-trust-note">
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+                        <strong>Ready to place your order?</strong>
+                        <p>Review your details before confirming checkout.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer class="module-footer">
+            <p>© 2026 DJUBO. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>

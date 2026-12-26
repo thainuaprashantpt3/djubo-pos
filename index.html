@@ -1,0 +1,106 @@
+
+    <!DOCTYPE html>
+    <html lang="en" ng-app="djuboApp">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>DJUBO POS</title>
+
+        <!-- Bootstrap CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="assets/css/style.css">
+        <link rel="stylesheet" href="assets/css/tables.css">
+        <link rel="stylesheet" href="assets/css/checkout.css">
+        <link rel="stylesheet" href="assets/css/staff-dashboard.css">
+        <link rel="stylesheet" href="assets/css/kitchen.css">
+
+       <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/handsontable@14.6.2/dist/handsontable.full.min.css">
+
+        <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+
+    <!-- Modules CSS -->
+    <link rel="stylesheet" href="assets/css/modules.css">
+
+
+    </head>
+
+    <body>
+
+        <!-- AngularJS Route View -->
+        <div ng-view></div>
+
+     <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.13.7/underscore-umd-min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/handsontable@14.6.2/dist/handsontable.full.min.js"></script>
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
+
+    <!-- Application -->
+    <script src="config/app.js"></script>
+
+        <!-- 3. API Configuration -->
+    <script src="config/apiConfig.js"></script>
+
+    <!-- 4. API Interceptor -->
+    <script src="services/common/apiInterceptor.js"></script>
+
+    <!-- Common -->
+    <script src="services/common/storage.js"></script>
+    <script src="services/common/date.js"></script>
+    <script src="services/common/collection.js"></script>
+
+    <!-- Services -->
+        <script src="services/dashboardService.js"></script>
+    <script src="services/userService.js"></script>
+    <script src="services/menuService.js"></script>
+    <script src="services/orderService.js"></script>
+        <script src="services/kitchenService.js"></script>
+        <script src="services/cartService.js"></script>
+        <script src="services/tableService.js"></script>
+        <script src="services/user/staffDashboardService.js"></script>
+
+    <!-- Controllers -->
+    <script src="controllers/shared/authController.js"></script>
+    <script src="controllers/shared/signupController.js"></script>
+        <script src="controllers/admin/adminAuthController.js"></script>
+        <script src="controllers/admin/createAdminController.js"></script>
+    <script src="controllers/admin/dashboardController.js"></script>
+    <script src="controllers/shared/sidebarController.js"></script>
+    <script src="controllers/shared/navbarController.js"></script>
+    <script src="controllers/shared/menuController.js"></script>
+    <script src="controllers/shared/ordersController.js"></script>
+        <script src="controllers/admin/KitchenController.js"></script>
+        <script src="controllers/user/checkoutController.js"></script>
+        <script src="controllers/admin/tablesController.js"></script>
+        <script src="controllers/user/tableSelectionController.js"></script>
+        <script src="controllers/user/profileController.js"></script>
+        <script src="controllers/user/staffDashboardController.js"></script>
+
+
+    <!-- Routes - Keep Last -->
+    <script src="config/routes.js"></script>
+
+    </body>
+    </html>

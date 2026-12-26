@@ -1,0 +1,96 @@
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="row g-0">
+
+            <!-- LEFT SIDE -->
+            <div class="col-lg-6">
+                <div class="auth-visual login-visual">
+                    <div class="visual-content">
+                        <span class="visual-label">DJUBO POS</span>
+                        <h2>Admin Control Panel</h2>
+                        <p>
+                            Manage restaurant operations, menus,
+                            tables and orders from one place.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-lg-6">
+                <div class="auth-form-section">
+
+                    <div class="auth-brand">
+                        <h3>DJUBO <span>POS</span></h3>
+                        <p>Administrator Access</p>
+                    </div>
+
+                    <div class="auth-heading">
+                        <h4>Admin Login</h4>
+                        <p>Sign in using your administrator account.</p>
+                    </div>
+
+                    <div
+                        class="alert"
+                        ng-show="message"
+                        ng-class="messageType"
+                        role="alert"
+                        aria-live="polite">
+                        {{ message }}
+                    </div>
+
+                    <form ng-submit="adminLogin()" novalidate>
+
+                        <div class="mb-3">
+                            <label for="adminEmail" class="form-label">
+                                Admin Email
+                            </label>
+                            <input
+                                type="email"
+                                class="form-control auth-input"
+                                id="adminEmail"
+                                ng-model="adminLoginData.email"
+                                placeholder="Enter admin email"
+                                autocomplete="username"
+                                required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="adminPassword" class="form-label">
+                                Password
+                            </label>
+                            <input
+                                type="password"
+                                class="form-control auth-input"
+                                id="adminPassword"
+                                ng-model="adminLoginData.password"
+                                placeholder="Enter admin password"
+                                autocomplete="current-password"
+                                required>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="auth-btn"
+                            ng-disabled="isLoading">
+                            {{ isLoading ? 'Signing In...' : 'Admin Sign In' }}
+                        </button>
+
+                    </form>
+
+                    <div class="auth-footer">
+                        Not an administrator?
+                        <a href="#!/login">User Login</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <p class="auth-copyright">
+        © 2026 DJUBO POS. All rights reserved.
+    </p>
+</div>
